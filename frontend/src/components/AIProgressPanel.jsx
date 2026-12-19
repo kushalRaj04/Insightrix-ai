@@ -96,18 +96,18 @@ export default function AIProgressPanel({
       </div>
 
       {showSkeleton && (
-        <div className="animate-pulse space-y-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <div className="h-4 w-56 rounded-lg bg-slate-200" />
-            <div className="h-5 w-20 rounded-full bg-indigo-100" />
+            <div className="skeleton-shimmer h-4 w-56 rounded-lg" />
+            <div className="skeleton-shimmer h-5 w-20 rounded-full" />
           </div>
           <div className="grid grid-cols-1 gap-3 pt-2 md:grid-cols-3">
-            <div className="h-24 rounded-xl bg-slate-100" />
-            <div className="h-24 rounded-xl bg-slate-100" />
-            <div className="h-24 rounded-xl bg-slate-100" />
+            <div className="skeleton-shimmer h-24 rounded-xl" />
+            <div className="skeleton-shimmer h-24 rounded-xl" />
+            <div className="skeleton-shimmer h-24 rounded-xl" />
           </div>
-          <div className="h-3 w-3/4 rounded bg-slate-100" />
-          <div className="h-3 w-1/2 rounded bg-slate-100" />
+          <div className="skeleton-shimmer h-3 w-3/4 rounded" />
+          <div className="skeleton-shimmer h-3 w-1/2 rounded" />
         </div>
       )}
     </div>

@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { Brain, Send, Sparkles, Trash2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Brain, Check, Copy, Send, Sparkles, Trash2, User } from 'lucide-react';
 import { api } from '../api/client';
 import AIProgressPanel from '../components/AIProgressPanel';
 import MarkdownProse from '../components/MarkdownProse';
 
 const SUGGESTED_QUESTIONS = [
-  'What should we improve in our products next, based on everything our customers have told us?',
-  'What are customers most unhappy about across the company?',
-  'Which product has the most recurring complaints?',
-  'What features are customers requesting most frequently?',
-  'What customer requirements remain unresolved?',
-  'Did the latest product improvement reduce negative feedback?',
+  { tag: 'Roadmap', text: 'What should we improve in our products next, based on everything our customers have told us?' },
+  { tag: 'Complaints', text: 'What are customers most unhappy about across the company?' },
+  { tag: 'Cross-Product', text: 'Which product has the most recurring complaints?' },
+  { tag: 'Features', text: 'What features are customers requesting most frequently?' },
+  { tag: 'Backlog', text: 'What customer requirements remain unresolved?' },
+  { tag: 'Impact', text: 'Did the latest product improvement reduce negative feedback?' },
 ];
 
 export default function AskEchoMindPage({ products, onInspectFeedback }) {
@@ -20,6 +20,8 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
   const [budget, setBudget] = useState('low');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [copiedMsgId, setCopiedMsgId] = useState(null);
+  const bottomRef = useRef(null);
 
   const loadHistory = async () => {
     try {
@@ -33,6 +35,10 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
   useEffect(() => {
     loadHistory();
   }, [productScope]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages.length, loading]);
 
   const sendQuestion = async (questionText) => {
     const q = (questionText ?? input).trim();
@@ -86,9 +92,19 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
     }
   };
 
+  const handleCopyAnswer = async (msg) => {
+    try {
+      await navigator.clipboard.writeText(msg.content || '');
+      setCopiedMsgId(msg.id);
+      setTimeout(() => setCopiedMsgId(null), 1600);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   return (
-    <div className="flex min-h-[calc(100vh-9rem)] flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm">
+    <div className="flex min-h-[calc(100vh-9rem)] flex-col gap-4 animate-fade-in">
+      <div className="saas-card flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
             <Brain className="h-5 w-5 text-indigo-600" />
@@ -102,7 +118,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           <select
             value={productScope}
             onChange={(e) => setProductScope(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium"
+            className="saas-select"
             title="Filter Hindsight & SQLite context to a product"
           >
             <option value="all">Company-Wide (All Products)</option>
@@ -116,7 +132,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           <select
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+            className="saas-select"
             title="Hindsight Reflect reasoning depth (lower is faster on local Ollama)"
           >
             <option value="low">Reflect Depth: Fast (Low)</option>
@@ -127,7 +143,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+            className="saas-btn-secondary py-2"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Clear
@@ -138,13 +154,16 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
       <div className="flex flex-wrap gap-2">
         {SUGGESTED_QUESTIONS.map((q) => (
           <button
-            key={q}
+            key={q.text}
             type="button"
-            onClick={() => sendQuestion(q)}
+            onClick={() => sendQuestion(q.text)}
             disabled={loading}
-            className="rounded-full border border-indigo-200 bg-white px-3 py-1.5 text-left text-xs font-medium text-indigo-700 shadow-sm transition-colors hover:bg-indigo-50 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white px-3 py-1.5 text-left text-xs font-medium text-indigo-800 shadow-xs transition-all hover:border-indigo-300 hover:bg-indigo-50 disabled:opacity-50"
           >
-            {q}
+            <span className="rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-indigo-700">
+              {q.tag}
+            </span>
+            <span>{q.text}</span>
           </button>
         ))}
       </div>
@@ -155,10 +174,10 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
         </div>
       )}
 
-      <div className="flex-1 space-y-4 overflow-y-auto rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+      <div className="saas-card flex-1 space-y-4 overflow-y-auto p-5">
         {messages.length === 0 ? (
-          <div className="flex min-h-[220px] flex-col items-center justify-center py-8 text-center text-slate-400">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+          <div className="flex min-h-[240px] flex-col items-center justify-center py-8 text-center text-slate-400">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
               <Sparkles className="h-6 w-6" />
             </div>
             <p className="mt-3 text-sm font-semibold text-slate-700">
@@ -173,15 +192,44 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`animate-fade-in flex items-start gap-2.5 ${
+                msg.role === 'user' ? 'justify-end' : 'justify-start'
+              }`}
             >
+              {msg.role === 'assistant' && (
+                <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
+                  <Brain className="h-4 w-4" />
+                </div>
+              )}
+
               <div
                 className={`max-w-3xl rounded-2xl p-4 text-sm ${
                   msg.role === 'user'
                     ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-slate-50/90 text-slate-800'
+                    : 'border border-slate-200/90 bg-slate-50/90 text-slate-800'
                 }`}
               >
+                {msg.role === 'assistant' && (
+                  <div className="mb-2 flex items-center justify-between border-b border-slate-200/70 pb-1.5 text-[11px] text-slate-500">
+                    <span className="font-semibold text-indigo-700">EchoMind Grounded Answer</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyAnswer(msg)}
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 hover:bg-slate-200/70 hover:text-slate-800"
+                    >
+                      {copiedMsgId === msg.id ? (
+                        <>
+                          <Check className="h-3 w-3 text-emerald-600" /> Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" /> Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+
                 {msg.role === 'user' ? (
                   <div className="whitespace-pre-wrap leading-relaxed">{msg.content}</div>
                 ) : (
@@ -199,7 +247,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
                           key={fid}
                           type="button"
                           onClick={() => onInspectFeedback(fid)}
-                          className="rounded-md bg-white px-2 py-0.5 font-mono text-xs font-semibold text-indigo-600 shadow-sm ring-1 ring-indigo-100 hover:bg-indigo-50"
+                          className="id-chip"
                         >
                           {fid}
                         </button>
@@ -226,6 +274,12 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
                   </details>
                 )}
               </div>
+
+              {msg.role === 'user' && (
+                <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-700">
+                  <User className="h-4 w-4" />
+                </div>
+              )}
             </div>
           ))
         )}
@@ -245,6 +299,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
             ]}
           />
         )}
+        <div ref={bottomRef} />
       </div>
 
       <form
@@ -259,12 +314,12 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask EchoMind AI (e.g. What should we improve next in CloudDesk Billing?)"
-          className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-indigo-500 focus:outline-none"
+          className="saas-input flex-1 px-4 py-3 text-sm shadow-sm"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+          className="saas-btn-primary px-5 py-3 text-sm"
         >
           <Send className="h-4 w-4" />
           Ask

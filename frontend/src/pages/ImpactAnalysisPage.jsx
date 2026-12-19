@@ -1,5 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, Brain, GitCompareArrows, Play, ShieldAlert } from 'lucide-react';
+import {
+  AlertCircle,
+  Brain,
+  Download,
+  GitCompareArrows,
+  Play,
+  ShieldAlert,
+  TrendingDown,
+  TrendingUp,
+} from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -12,8 +21,10 @@ import {
 } from 'recharts';
 import { api } from '../api/client';
 import AIProgressPanel from '../components/AIProgressPanel';
+import AnimatedNumber from '../components/AnimatedNumber';
 import ChartTooltip from '../components/ChartTooltip';
 import MarkdownProse from '../components/MarkdownProse';
+import { downloadTextFile } from '../utils/exportBrief';
 
 const VERDICT_STYLES = {
   improved: 'bg-emerald-100 text-emerald-800 border-emerald-200',
@@ -81,8 +92,22 @@ export default function ImpactAnalysisPage({
     }
   };
 
-  const afterCount = report?.after_metrics?.target_area?.count ?? 0;
-  const beforeCount = report?.before_metrics?.target_area?.count ?? 0;
+  const afterTarget = report?.after_metrics?.target_area || {};
+  const beforeTarget = report?.before_metrics?.target_area || {};
+  const afterOverall = report?.after_metrics?.overall || {};
+  const beforeOverall = report?.before_metrics?.overall || {};
+
+  const afterCount = afterTarget.count ?? 0;
+  const beforeCount = beforeTarget.count ?? 0;
+  const negDelta =
+    beforeCount > 0 && afterCount > 0
+      ? Number(((afterTarget.negative_pct ?? 0) - (beforeTarget.negative_pct ?? 0)).toFixed(1))
+      : null;
+  const posDelta =
+    beforeCount > 0 && afterCount > 0
+      ? Number(((afterTarget.positive_pct ?? 0) - (beforeTarget.positive_pct ?? 0)).toFixed(1))
+      : null;
+
   const selectedDecision = decisions.find((d) => d.id === selectedId) || report?.decision;
   const productsWithDecisions = Array.from(
     new Set(decisions.map((d) => d.product_name).filter(Boolean))
@@ -95,21 +120,41 @@ export default function ImpactAnalysisPage({
     ? [
         {
           period: `Before (${beforeCount})`,
-          NegativePct: report.before_metrics?.target_area?.negative_pct ?? 0,
-          PositivePct: report.before_metrics?.target_area?.positive_pct ?? 0,
+          NegativePct: beforeTarget.negative_pct ?? 0,
+          PositivePct: beforeTarget.positive_pct ?? 0,
         },
         {
           period: `After (${afterCount})`,
-          NegativePct: report.after_metrics?.target_area?.negative_pct ?? 0,
-          PositivePct: report.after_metrics?.target_area?.positive_pct ?? 0,
+          NegativePct: afterTarget.negative_pct ?? 0,
+          PositivePct: afterTarget.positive_pct ?? 0,
         },
       ]
     : [];
 
+  const handleExportImpact = () => {
+    if (!report) return;
+    const lines = [
+      `# Before-and-After Impact Report: ${report.decision_id}`,
+      `Generated: ${new Date().toISOString()}`,
+      `Verdict: **${report.verdict}** (Confidence: ${report.confidence})`,
+      '',
+      '## SQL Target-Area Comparison',
+      `- **Before:** n=${beforeCount}, ${beforeTarget.negative_pct ?? 0}% negative, ${beforeTarget.positive_pct ?? 0}% positive`,
+      `- **After:** n=${afterCount}, ${afterTarget.negative_pct ?? 0}% negative, ${afterTarget.positive_pct ?? 0}% positive`,
+      '',
+      '## Correlation vs. Causation Assessment',
+      report.correlation_vs_causation_note || '',
+      '',
+      '## Hindsight Reflect Comparison',
+      report.hindsight_reflection || '',
+    ];
+    downloadTextFile(`echomind-impact-${report.decision_id}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       {/* Control Card */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+      <div className="saas-card p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
@@ -126,7 +171,7 @@ export default function ImpactAnalysisPage({
             <select
               value={selectedId}
               onChange={(e) => handleSelectDecision(e.target.value)}
-              className="max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium"
+              className="saas-select max-w-md"
             >
               {decisions.length === 0 ? (
                 <option value="">No decisions logged</option>
@@ -139,11 +184,23 @@ export default function ImpactAnalysisPage({
               )}
             </select>
 
+            {report && (
+              <button
+                type="button"
+                onClick={handleExportImpact}
+                className="saas-btn-secondary"
+                title="Download Impact Evaluation (.md)"
+              >
+                <Download className="h-3.5 w-3.5 text-indigo-600" />
+                Export
+              </button>
+            )}
+
             <button
               type="button"
               disabled={!selectedId || running}
               onClick={handleRun}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+              className="saas-btn-primary"
             >
               <Play className="h-3.5 w-3.5" />
               {running ? 'Running Recall + Reflect...' : 'Run Impact Analysis'}
@@ -152,18 +209,18 @@ export default function ImpactAnalysisPage({
         </div>
 
         {productsMissingDecisions.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5 text-xs text-slate-600">
             <span>
-              Showing decisions currently logged ({decisions.length} in{' '}
-              <strong>{productsWithDecisions.join(', ') || 'None'}</strong>). No decisions logged
-              yet for: <strong>{productsMissingDecisions.join(', ')}</strong>.
+              Decisions logged: <strong>{decisions.length}</strong> in{' '}
+              <strong>{productsWithDecisions.join(', ') || 'None'}</strong>. Missing decisions for:{' '}
+              <strong>{productsMissingDecisions.join(', ')}</strong>.
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {onOpenRecommendations && (
                 <button
                   type="button"
                   onClick={onOpenRecommendations}
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100"
+                  className="saas-btn-secondary border-indigo-200 bg-indigo-50/70 py-1 text-[11px] text-indigo-700"
                 >
                   Promote from AI Roadmap
                 </button>
@@ -172,7 +229,7 @@ export default function ImpactAnalysisPage({
                 <button
                   type="button"
                   onClick={onOpenDecisionTracker}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                  className="saas-btn-secondary py-1 text-[11px]"
                 >
                   + Log Decision for Product
                 </button>
@@ -207,9 +264,9 @@ export default function ImpactAnalysisPage({
       {report ? (
         <div className="space-y-6">
           {selectedDecision && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/90 px-5 py-3.5 text-xs">
+            <div className="saas-card flex flex-wrap items-center justify-between gap-3 bg-slate-50/90 px-5 py-3.5 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono font-bold text-indigo-600">{selectedDecision.id}</span>
+                <span className="id-chip">{selectedDecision.id}</span>
                 <span className="font-bold text-slate-900">{selectedDecision.title}</span>
                 <span className="rounded-full bg-white px-2.5 py-0.5 font-semibold text-slate-700 ring-1 ring-slate-200">
                   {selectedDecision.product_name}
@@ -218,15 +275,15 @@ export default function ImpactAnalysisPage({
                   {selectedDecision.product_area}
                 </span>
               </div>
-              <span className="text-slate-500">
-                Decision Date: <strong>{selectedDecision.decision_date}</strong> • Status:{' '}
-                <strong>{selectedDecision.status}</strong>
+              <span className="font-mono text-slate-500">
+                Date: <strong className="text-slate-700">{selectedDecision.decision_date}</strong> &bull; Status:{' '}
+                <strong className="text-slate-700">{selectedDecision.status}</strong>
               </span>
             </div>
           )}
 
           {afterCount === 0 && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div>
                 <strong>Awaiting Post-Decision Feedback:</strong> There are currently{' '}
@@ -241,11 +298,11 @@ export default function ImpactAnalysisPage({
 
           {/* Verdict + Metrics */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+            <div className="saas-card p-5">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Impact Verdict ({report.decision_id})
               </div>
-              <div className="mt-2.5 flex items-center gap-2.5">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
                 <span
                   className={`rounded-full border px-3 py-1 text-sm font-bold capitalize ${
                     VERDICT_STYLES[report.verdict] || VERDICT_STYLES.insufficient_data
@@ -258,54 +315,103 @@ export default function ImpactAnalysisPage({
                 </span>
               </div>
 
+              {negDelta !== null && (
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 ring-1 ring-inset ${
+                      negDelta <= 0
+                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                        : 'bg-rose-50 text-rose-700 ring-rose-200'
+                    }`}
+                  >
+                    <TrendingDown className="h-3 w-3" />
+                    {negDelta > 0 ? `+${negDelta}` : negDelta}% Negative Share
+                  </span>
+                  {posDelta !== null && (
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 ring-1 ring-inset ${
+                        posDelta >= 0
+                          ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                          : 'bg-amber-50 text-amber-700 ring-amber-200'
+                      }`}
+                    >
+                      <TrendingUp className="h-3 w-3" />
+                      {posDelta > 0 ? `+${posDelta}` : posDelta}% Positive Share
+                    </span>
+                  )}
+                </div>
+              )}
+
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
                 <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
                   <div className="text-slate-500">Before Decision</div>
-                  <div className="mt-1 text-xl font-bold text-rose-600">
-                    {beforeCount === 0
-                      ? 'No data'
-                      : `${report.before_metrics?.target_area?.negative_pct ?? 0}% neg`}
+                  <div className="tabular-nums mt-1 text-xl font-bold text-rose-600">
+                    {beforeCount === 0 ? (
+                      'No data'
+                    ) : (
+                      <AnimatedNumber value={beforeTarget.negative_pct ?? 0} decimals={1} suffix="% neg" />
+                    )}
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-500">
-                    n = {beforeCount} target records
+                    n = {beforeCount} target ({beforeOverall.count ?? 0} product total)
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
                   <div className="text-slate-500">After Decision</div>
                   <div
-                    className={`mt-1 text-xl font-bold ${
+                    className={`tabular-nums mt-1 text-xl font-bold ${
                       afterCount === 0
                         ? 'text-slate-400'
-                        : (report.after_metrics?.target_area?.negative_pct ?? 0) <= 25
+                        : (afterTarget.negative_pct ?? 0) <= 25
                         ? 'text-emerald-600'
                         : 'text-amber-600'
                     }`}
                   >
-                    {afterCount === 0
-                      ? 'No data'
-                      : `${report.after_metrics?.target_area?.negative_pct ?? 0}% neg`}
+                    {afterCount === 0 ? (
+                      'No data'
+                    ) : (
+                      <AnimatedNumber value={afterTarget.negative_pct ?? 0} decimals={1} suffix="% neg" />
+                    )}
                   </div>
                   <div className="mt-0.5 text-[11px] text-slate-500">
-                    n = {afterCount} target records
+                    n = {afterCount} target ({afterOverall.count ?? 0} product total)
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-2">
+            <div className="saas-card p-5 lg:col-span-2">
               <h3 className="mb-3 text-sm font-bold text-slate-900">
                 Target Area Sentiment Shift (Before vs. After Decision)
               </h3>
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData} barSize={56}>
+                  <BarChart key={`impact-${report.decision_id}`} data={chartData} barSize={56}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                    <XAxis dataKey="period" tick={{ fontSize: 12, fill: '#475569' }} />
-                    <YAxis unit="%" domain={[0, 100]} tick={{ fontSize: 12, fill: '#475569' }} />
+                    <XAxis dataKey="period" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                    <YAxis unit="%" domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
                     <Tooltip content={<ChartTooltip suffix="%" />} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="NegativePct" name="Negative %" fill="#ef4444" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="PositivePct" name="Positive %" fill="#10b981" radius={[6, 6, 0, 0]} />
+                    <Bar
+                      dataKey="NegativePct"
+                      name="Negative %"
+                      fill="#f43f5e"
+                      radius={[6, 6, 0, 0]}
+                      isAnimationActive
+                      animationBegin={0}
+                      animationDuration={800}
+                      animationEasing="ease-out"
+                    />
+                    <Bar
+                      dataKey="PositivePct"
+                      name="Positive %"
+                      fill="#10b981"
+                      radius={[6, 6, 0, 0]}
+                      isAnimationActive
+                      animationBegin={180}
+                      animationDuration={800}
+                      animationEasing="ease-out"
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -343,7 +449,7 @@ export default function ImpactAnalysisPage({
                     key={fid}
                     type="button"
                     onClick={() => onInspectFeedback(fid)}
-                    className="rounded-md bg-white px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100"
+                    className="id-chip"
                   >
                     {fid}
                   </button>
@@ -354,7 +460,7 @@ export default function ImpactAnalysisPage({
 
           {/* Recalled Historical Memories */}
           {report.recalled_memories?.length > 0 && (
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+            <div className="saas-card p-5">
               <h3 className="mb-3 text-sm font-bold text-slate-900">
                 Historical Memories Recalled by Hindsight ({report.recalled_memories.length})
               </h3>
@@ -370,15 +476,15 @@ export default function ImpactAnalysisPage({
                         onClick={() =>
                           mem.source_feedback_id && onInspectFeedback(mem.source_feedback_id)
                         }
-                        className="font-mono hover:underline"
+                        className="id-chip"
                       >
                         {mem.source_feedback_id || mem.document_id || 'Memory'}
                       </button>
-                      <span className="text-slate-400">
+                      <span className="font-mono text-slate-400">
                         {(mem.occurred_start || '').slice(0, 10)}
                       </span>
                     </div>
-                    <p className="mt-1 leading-relaxed text-slate-700">{mem.text}</p>
+                    <p className="mt-1.5 leading-relaxed text-slate-700">{mem.text}</p>
                   </div>
                 ))}
               </div>
@@ -386,14 +492,14 @@ export default function ImpactAnalysisPage({
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-xs text-slate-500">
+        <div className="saas-card border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">
           Select a tracked decision above and click &ldquo;Run Impact Analysis&rdquo; to evaluate
           before-and-after customer satisfaction using Hindsight Recall &amp; Reflect.
         </div>
       )}
 
       {pastReports.length > 1 && (
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+        <div className="saas-card p-5">
           <h3 className="mb-3 text-sm font-bold text-slate-900">Saved Impact Reports</h3>
           <div className="space-y-2 text-xs">
             {pastReports.map((r) => (
@@ -411,10 +517,10 @@ export default function ImpactAnalysisPage({
                 }`}
               >
                 <span className="font-semibold text-slate-800">
-                  {r.decision_id} — Verdict:{' '}
+                  {r.decision_id} &mdash; Verdict:{' '}
                   <span className="capitalize">{r.verdict?.replace('_', ' ')}</span>
                 </span>
-                <span className="text-slate-400">{r.created_at?.slice(0, 19)}</span>
+                <span className="font-mono text-slate-400">{r.created_at?.slice(0, 19)}</span>
               </button>
             ))}
           </div>

@@ -10,9 +10,23 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 import AIProgressPanel from '../components/AIProgressPanel';
+import AnimatedNumber from '../components/AnimatedNumber';
 import MarkdownProse from '../components/MarkdownProse';
 
 const MEM_PAGE_SIZE = 20;
+
+const SANDBOX_PRESETS = [
+  { mode: 'recall', label: 'Q1 Dashboard Slowdowns', query: 'What recurring dashboard performance complaints happened before April?' },
+  { mode: 'reflect', label: 'Reflect on Export & SLA Bugs', query: 'Summarize recurring export/timeout complaints and unresolved customer needs with cited feedback IDs.' },
+  { mode: 'recall', label: 'Most Requested Capabilities', query: 'What new features or integrations are customers asking for most often?' },
+];
+
+const OP_BADGE_STYLE = {
+  retain: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+  recall: 'bg-sky-50 text-sky-700 ring-sky-200',
+  reflect: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  bank_init: 'bg-slate-100 text-slate-700 ring-slate-200',
+};
 
 function parseMemoryItem(item) {
   const raw = String(item?.text || '');
@@ -164,13 +178,13 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
   const totalBankPages = Math.max(1, Math.ceil(bankTotal / MEM_PAGE_SIZE));
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50 to-white p-5 shadow-sm">
+    <div className="space-y-6 animate-fade-in">
+      <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/90 to-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <Brain className="h-5 w-5 text-indigo-600" />
-              Hindsight Memory Explorer (Product-Isolated Retain • Recall • Reflect)
+              Hindsight Memory Explorer (Product-Isolated Retain &bull; Recall &bull; Reflect)
             </h2>
             <p className="mt-1 text-xs text-slate-600">
               Inspect genuine Hindsight bank memories, filter by product scope, test Recall &amp;
@@ -180,7 +194,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
           <select
             value={productScope}
             onChange={(e) => setProductScope(e.target.value)}
-            className="rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs font-semibold text-indigo-900"
+            className="saas-select border-indigo-200 font-semibold text-indigo-900"
           >
             <option value="all">Company-Wide (All Products)</option>
             {(products || []).map((p) => (
@@ -192,28 +206,37 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {['retain', 'recall', 'reflect'].map((kind) => {
+          {['retain', 'recall', 'reflect'].map((kind, i) => {
             const match = opSummary.find((s) => s.operation_type === kind);
             return (
-              <div key={kind} className="rounded-xl border border-indigo-100 bg-white p-3.5">
+              <div
+                key={kind}
+                className={`saas-card-hover stagger-${i + 1} border-indigo-100 p-3.5`}
+              >
                 <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                   {kind}
                 </div>
-                <div className="mt-1 text-xl font-bold text-slate-900">{match?.total ?? 0}</div>
-                <div className="text-[11px] text-emerald-600">
+                <div className="tabular-nums mt-1 text-xl font-bold text-slate-900">
+                  <AnimatedNumber value={match?.total ?? 0} />
+                </div>
+                <div className="tabular-nums text-[11px] font-medium text-emerald-600">
                   {match?.succeeded ?? 0} succeeded
                 </div>
               </div>
             );
           })}
-          <div className="rounded-xl border border-indigo-100 bg-white p-3.5">
+          <div className="saas-card-hover stagger-4 border-indigo-100 p-3.5">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
               Core Reliability
             </div>
-            <div className="mt-1 text-xl font-bold text-indigo-700">
-              {totalOpsCount ? `${Math.round((totalSucceeded / totalOpsCount) * 100)}%` : 'N/A'}
+            <div className="tabular-nums mt-1 text-xl font-bold text-indigo-700">
+              {totalOpsCount ? (
+                <AnimatedNumber value={Math.round((totalSucceeded / totalOpsCount) * 100)} suffix="%" />
+              ) : (
+                'N/A'
+              )}
             </div>
-            <div className="text-[11px] text-slate-500">
+            <div className="tabular-nums text-[11px] text-slate-500">
               {totalSucceeded}/{totalOpsCount} Retain/Recall/Reflect
             </div>
           </div>
@@ -222,18 +245,36 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
 
       <form
         onSubmit={runSandbox}
-        className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm"
+        className="saas-card p-5"
       >
-        <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900">
-          <Sparkles className="h-4 w-4 text-indigo-600" />
-          Interactive Hindsight Recall &amp; Reflect Console (
-          {productScope === 'all' ? 'Company-Wide' : productScope})
-        </h3>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <Sparkles className="h-4 w-4 text-indigo-600" />
+            Interactive Hindsight Recall &amp; Reflect Console (
+            {productScope === 'all' ? 'Company-Wide' : productScope})
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {SANDBOX_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setSandboxMode(preset.mode);
+                  setSandboxQuery(preset.query);
+                }}
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="flex flex-col gap-2 sm:flex-row">
           <select
             value={sandboxMode}
             onChange={(e) => setSandboxMode(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
+            className="saas-select font-semibold"
           >
             <option value="recall">Hindsight Recall (Fast TEMPR Search)</option>
             <option value="reflect">Hindsight Reflect (Agentic Reasoning)</option>
@@ -242,13 +283,13 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
             type="text"
             value={sandboxQuery}
             onChange={(e) => setSandboxQuery(e.target.value)}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs"
+            className="saas-input flex-1"
             placeholder="Query Hindsight memory bank..."
           />
           <button
             type="submit"
             disabled={sandboxLoading}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+            className="saas-btn-primary"
           >
             {sandboxLoading ? 'Querying Hindsight...' : 'Execute'}
           </button>
@@ -272,7 +313,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
         )}
 
         {sandboxError && (
-          <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+          <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
             {sandboxError}
           </div>
         )}
@@ -283,7 +324,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
               <>
                 <div className="mb-2 flex items-center justify-between font-bold text-indigo-950">
                   <span>Reflect Synthesis ({sandboxResult.data.product_scope})</span>
-                  <span className="font-mono text-[11px] font-medium text-indigo-600">
+                  <span className="tabular-nums font-mono text-[11px] font-medium text-indigo-600">
                     {sandboxResult.data.latency_ms} ms
                   </span>
                 </div>
@@ -298,7 +339,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                         key={fid}
                         type="button"
                         onClick={() => onInspectFeedback(fid)}
-                        className="rounded-md bg-white px-2 py-0.5 font-mono text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100"
+                        className="id-chip"
                       >
                         {fid}
                       </button>
@@ -310,27 +351,27 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
               <>
                 <div className="font-bold text-indigo-950">
                   Recalled {sandboxResult.data.memories?.length || 0} Facts (
-                  {sandboxResult.data.latency_ms} ms • Scope: {sandboxResult.data.product_scope})
+                  {sandboxResult.data.latency_ms} ms &bull; Scope: {sandboxResult.data.product_scope})
                 </div>
                 <div className="mt-2 space-y-2">
                   {(sandboxResult.data.memories || []).map((m, idx) => (
-                    <div key={idx} className="rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-100">
+                    <div key={idx} className="rounded-xl bg-white p-3 shadow-xs ring-1 ring-slate-200/70">
                       <div className="flex items-center justify-between font-semibold text-indigo-700">
                         <button
                           type="button"
                           onClick={() =>
                             m.source_feedback_id && onInspectFeedback(m.source_feedback_id)
                           }
-                          className="font-mono hover:underline"
+                          className="id-chip"
                         >
-                          {m.source_feedback_id || m.document_id || 'Fact'} •{' '}
+                          {m.source_feedback_id || m.document_id || 'Fact'} &bull;{' '}
                           {(m.metadata && m.metadata.product_name) || m.type}
                         </button>
-                        <span className="text-slate-400">
+                        <span className="font-mono text-slate-400">
                           {(m.occurred_start || '').slice(0, 10)}
                         </span>
                       </div>
-                      <p className="mt-1 text-slate-700">{m.text}</p>
+                      <p className="mt-1.5 leading-relaxed text-slate-700">{m.text}</p>
                     </div>
                   ))}
                 </div>
@@ -341,11 +382,12 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
       </form>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+        <div className="saas-card p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Database className="h-4 w-4 text-indigo-600" />
-              Live Hindsight Bank Memories ({bankMemories.length} of {bankTotal})
+              Live Hindsight Bank Memories (<span className="tabular-nums">{bankMemories.length}</span> of{' '}
+              <span className="tabular-nums">{bankTotal}</span>)
             </h3>
             <div className="flex items-center gap-2">
               <label className="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
@@ -359,7 +401,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
               <button
                 type="button"
                 onClick={() => loadBankMemories(bankPage)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="saas-btn-secondary px-2.5 py-1 text-xs"
               >
                 <RefreshCw className="h-3 w-3" />
                 Refresh
@@ -369,7 +411,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
 
           <div className="mb-3 flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 value={bankSearch}
@@ -381,7 +423,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                   }
                 }}
                 placeholder="Search extracted Hindsight facts..."
-                className="w-full rounded-lg border border-slate-300 py-1.5 pl-8 pr-3 text-xs"
+                className="saas-input w-full pl-8 pr-3"
               />
             </div>
             <button
@@ -390,7 +432,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                 setBankPage(0);
                 loadBankMemories(0);
               }}
-              className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white"
+              className="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
             >
               Search
             </button>
@@ -419,7 +461,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                   return (
                     <div
                       key={item.id || idx}
-                      className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5"
+                      className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 transition-colors hover:border-slate-200 hover:bg-white"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -428,7 +470,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                             onClick={() =>
                               item.source_feedback_id && onInspectFeedback(item.source_feedback_id)
                             }
-                            className="font-mono font-semibold text-indigo-600 hover:underline"
+                            className="id-chip"
                           >
                             {item.source_feedback_id || item.document_id || 'Memory Unit'}
                           </button>
@@ -453,16 +495,16 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="font-mono text-[11px] text-slate-400">
                           {parsed.date || 'No date'}
                         </span>
                       </div>
                       {(parsed.area || parsed.topic) && (
-                        <div className="mt-1 text-[11px] font-medium text-slate-500">
+                        <div className="mt-1.5 text-[11px] font-medium text-slate-500">
                           {[parsed.area, parsed.topic].filter(Boolean).join(' • ')}
                         </div>
                       )}
-                      <p className="mt-1.5 font-medium leading-relaxed text-slate-900">
+                      <p className="mt-1 font-medium leading-relaxed text-slate-900">
                         {parsed.primary}
                       </p>
                       {parsed.secondary && (
@@ -478,7 +520,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
 
           {bankTotal > MEM_PAGE_SIZE && (
             <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-xs text-slate-600">
-              <span>
+              <span className="tabular-nums">
                 Page {bankPage + 1} / {totalBankPages}
               </span>
               <div className="flex items-center gap-1.5">
@@ -490,7 +532,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                     setBankPage(prev);
                     loadBankMemories(prev);
                   }}
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-50 disabled:opacity-40"
+                  className="saas-btn-secondary px-2 py-1"
                 >
                   <ChevronLeft className="h-3 w-3" /> Prev
                 </button>
@@ -502,7 +544,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                     setBankPage(next);
                     loadBankMemories(next);
                   }}
-                  className="inline-flex items-center gap-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-50 disabled:opacity-40"
+                  className="saas-btn-secondary px-2 py-1"
                 >
                   Next <ChevronRight className="h-3 w-3" />
                 </button>
@@ -511,13 +553,13 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+        <div className="saas-card p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900">Memory Operations Audit Trail</h3>
             <select
               value={opFilter}
               onChange={(e) => setOpFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs"
+              className="saas-select py-1.5"
             >
               <option value="all">All Operations</option>
               <option value="retain">Retain</option>
@@ -535,22 +577,26 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
             ) : (
               ops.map((op) => (
                 <div key={op.id} className="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold uppercase text-indigo-700">
-                      {op.operation_type}{' '}
-                      <span className="font-normal text-slate-500">
-                        ({op.product_scope || 'company_wide'})
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold uppercase ring-1 ring-inset ${
+                          OP_BADGE_STYLE[op.operation_type] || OP_BADGE_STYLE.bank_init
+                        }`}
+                      >
+                        {op.operation_type}
                       </span>
-                    </span>
+                      <span className="text-slate-500">({op.product_scope || 'company_wide'})</span>
+                    </div>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      className={`tabular-nums rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
                         op.success ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
                       }`}
                     >
                       {op.success ? `OK • ${op.latency_ms}ms` : 'FAILED'}
                     </span>
                   </div>
-                  <p className="mt-1 text-slate-800">{op.query_or_summary}</p>
+                  <p className="mt-1.5 text-slate-800">{op.query_or_summary}</p>
                   {op.related_feedback_ids?.length > 0 && (
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {op.related_feedback_ids.slice(0, 8).map((fid) => (
@@ -558,7 +604,7 @@ export default function MemoryExplorerPage({ products, onInspectFeedback }) {
                           key={fid}
                           type="button"
                           onClick={() => onInspectFeedback(fid)}
-                          className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-indigo-600 ring-1 ring-slate-200 hover:bg-indigo-50"
+                          className="id-chip py-0 text-[10px]"
                         >
                           {fid}
                         </button>

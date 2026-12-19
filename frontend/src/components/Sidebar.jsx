@@ -14,6 +14,7 @@ import {
   MessagesSquare,
   SearchCheck,
   Settings,
+  Sparkles,
   X,
 } from 'lucide-react';
 
@@ -49,17 +50,25 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
   const hindsightOk = Boolean(status?.hindsight?.connected);
   const llmOk = Boolean(status?.llm?.connected || status?.llm?.ollama_fallback_ready);
   const dbCounts = status?.database || {};
+  const retained = dbCounts.feedback_retained_in_hindsight ?? 0;
+  const totalFeedback = dbCounts.feedback_total ?? 0;
+  const syncPct = totalFeedback > 0 ? Math.min(100, Math.round((retained / totalFeedback) * 100)) : 0;
 
   const navBody = (
-    <div className="flex h-full flex-col bg-slate-950 text-slate-100">
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-5 py-4">
+    <div className="flex h-full flex-col border-r border-slate-800/80 bg-[#0B1020] text-slate-100">
+      <div className="flex items-center justify-between border-b border-slate-800/70 px-5 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-950/50">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-950/60 ring-1 ring-white/15">
             <Brain className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight text-white">EchoMind AI</div>
-            <div className="text-[11px] font-medium text-indigo-300/80">Memory-Driven BI</div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-display text-sm font-bold tracking-tight text-white">EchoMind AI</span>
+              <span className="rounded-md bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-indigo-300 ring-1 ring-indigo-400/25">
+                Pro
+              </span>
+            </div>
+            <div className="text-[11px] font-medium text-slate-400">Customer Memory Agent</div>
           </div>
         </div>
         <button
@@ -91,20 +100,29 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
                       onSelectTab(item.id);
                       setMobileOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-all ${
+                    className={`group relative flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] font-medium transition-all ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-950/40'
-                        : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                        ? 'bg-indigo-500/15 text-white ring-1 ring-indigo-400/30 shadow-sm'
+                        : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
                     }`}
                   >
+                    {active && (
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-indigo-400" />
+                    )}
                     <span className="flex items-center gap-2.5">
-                      <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-colors ${
+                          active ? 'text-indigo-400' : 'text-slate-400 group-hover:text-slate-200'
+                        }`}
+                      />
                       <span>{item.label}</span>
                     </span>
                     {badgeCount !== null && badgeCount !== undefined && (
                       <span
-                        className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                          active ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-400'
+                        className={`tabular-nums rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          active
+                            ? 'bg-indigo-500/30 text-indigo-200'
+                            : 'bg-slate-800/90 text-slate-400 group-hover:text-slate-200'
                         }`}
                       >
                         {badgeCount}
@@ -118,28 +136,47 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
         ))}
       </nav>
 
-      <div className="border-t border-slate-800/80 p-3.5 text-xs">
-        <div className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          Live Engine Status
+      <div className="border-t border-slate-800/70 p-3.5 text-xs">
+        <div className="mb-2 flex items-center justify-between px-1">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Live Telemetry
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onSelectTab('settings');
+              setMobileOpen(false);
+            }}
+            className="text-[10px] font-semibold text-indigo-400 hover:text-indigo-300"
+          >
+            Diagnostics &rarr;
+          </button>
         </div>
-        <div className="space-y-2 rounded-xl border border-slate-800/80 bg-slate-900/90 p-3">
+        <div className="space-y-2.5 rounded-xl border border-slate-800/90 bg-slate-900/80 p-3">
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-300">
               <Brain className="h-3.5 w-3.5 text-indigo-400" />
               Hindsight
             </span>
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                 hindsightOk
                   ? 'bg-emerald-500/15 text-emerald-300'
                   : 'bg-amber-500/15 text-amber-300'
               }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  hindsightOk ? 'bg-emerald-400' : 'bg-amber-400'
-                }`}
-              />
+                className={`relative flex h-2 w-2 items-center justify-center`}
+              >
+                {hindsightOk && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-65" />
+                )}
+                <span
+                  className={`relative inline-flex h-1.5 w-1.5 rounded-full ${
+                    hindsightOk ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                />
+              </span>
               {hindsightOk ? 'Connected' : 'Offline'}
             </span>
           </div>
@@ -150,7 +187,7 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
               {status?.llm?.connected ? 'Groq + Local' : 'Ollama Local'}
             </span>
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                 llmOk
                   ? 'bg-emerald-500/15 text-emerald-300'
                   : 'bg-amber-500/15 text-amber-300'
@@ -165,13 +202,31 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
             </span>
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-800 pt-2 text-[11px] text-slate-400">
-            <span className="flex items-center gap-1.5">
-              <Database className="h-3.5 w-3.5" />
-              Retained Sync
+          <div className="border-t border-slate-800 pt-2">
+            <div className="flex items-center justify-between text-[11px] text-slate-400">
+              <span className="flex items-center gap-1.5">
+                <Database className="h-3.5 w-3.5" />
+                Memory Sync
+              </span>
+              <span className="tabular-nums font-mono font-semibold text-slate-200">
+                {retained}/{totalFeedback} ({syncPct}%)
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div
+                className="sync-shimmer h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 transition-all duration-500"
+                style={{ width: `${syncPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-slate-800/70 pt-2 text-[10px] text-slate-400">
+            <span className="inline-flex items-center gap-1 text-slate-400">
+              <Sparkles className="h-3 w-3 text-amber-400" />
+              Strict Stack Cost
             </span>
-            <span className="font-mono font-semibold text-slate-200">
-              {dbCounts.feedback_retained_in_hindsight ?? 0}/{dbCounts.feedback_total ?? 0}
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono font-semibold text-emerald-300">
+              ₹0 Local
             </span>
           </div>
         </div>
@@ -185,7 +240,7 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 w-64 max-w-full">{navBody}</aside>
@@ -206,7 +261,7 @@ export function MobileTopBar({ onOpenMenu, title }) {
       >
         <Menu className="h-5 w-5" />
       </button>
-      <span className="text-sm font-semibold text-slate-800">{title}</span>
+      <span className="font-display text-sm font-bold text-slate-800">{title}</span>
       <CheckCircle2 className="h-4 w-4 text-indigo-600" />
     </div>
   );
