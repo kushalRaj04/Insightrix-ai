@@ -97,6 +97,18 @@ All records in `data/clouddesk_feedback_pre_update.csv` (`130` Q1 records) and `
 
 ---
 
+## Screenshots
+
+| Company-Wide Intelligence Dashboard | Individual Product Dashboard |
+| :---: | :---: |
+| ![Company-Wide Intelligence Dashboard](docs/screenshots/01-company-dashboard.jpg) | ![Individual Product Dashboard](docs/screenshots/02-product-dashboard-mobile.jpg) |
+
+| Hindsight Memory Explorer | Ask Insightrix AI |
+| :---: | :---: |
+| ![Hindsight Memory Explorer](docs/screenshots/03-memory-explorer.jpg) | ![Ask Insightrix AI](docs/screenshots/04-ask-insightrix.jpg) |
+
+---
+
 ## Documentation
 
 - [Architecture & Database Schema](docs/ARCHITECTURE.md)
