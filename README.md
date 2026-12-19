@@ -173,7 +173,7 @@ cd ..\frontend; npm.cmd run build
 ## 📂 Repository Structure
 
 ```text
-echomind-ai/
+Insightrix-ai/
 ├── .github/workflows/ci.yml        # Automated CI (pytest + Vite production build)
 ├── docker-compose.yml              # Zero-cost Hindsight (pg0 + Ollama) & Backend orchestration
 ├── render.yaml                     # Optional free-tier Render deployment blueprint
