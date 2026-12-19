@@ -62,18 +62,13 @@ GROQ_MODEL=openai/gpt-oss-120b
 
 ## 4. Running Locally (3 Terminals)
 
-### Terminal 1 — Start Official Open-Source Hindsight (skip if using Hindsight Cloud)
+### Terminal 1 — Start Official Open-Source Hindsight (via `docker-compose.yml`, skip if using Hindsight Cloud)
+Make sure local Ollama is running (`ollama pull qwen2.5:1.5b` and `$env:OLLAMA_HOST = "0.0.0.0:11434"; ollama serve`), then run:
 ```powershell
-docker run --rm -p 8888:8888 -p 9999:9999 `
-  -e HINDSIGHT_API_LLM_PROVIDER=groq `
-  -e HINDSIGHT_API_LLM_MODEL=openai/gpt-oss-120b `
-  -e HINDSIGHT_API_LLM_GROQ_SERVICE_TIER=on_demand `
-  -e HINDSIGHT_API_LLM_API_KEY=<YOUR_GROQ_API_KEY> `
-  -v hindsight_pg0:/home/hindsight/.pg0 `
-  ghcr.io/vectorize-io/hindsight:latest
+docker compose up -d hindsight
 ```
-- Hindsight API: `http://localhost:8888`
-- Hindsight Control Plane UI: `http://localhost:9999`
+- Hindsight API: `http://127.0.0.1:8888`
+- Hindsight Control Plane UI: `http://127.0.0.1:9999`
 
 ### Terminal 2 — Start FastAPI Backend
 ```powershell
