@@ -189,7 +189,7 @@ export default function FeedbackPage({ products, onInspectFeedback, onRefreshGlo
   const handleExportCurrentPageCsv = () => {
     const csv = buildFeedbackCsv(items);
     downloadTextFile(
-      `echomind-feedback-page-${page + 1}.csv`,
+      `insightrix-feedback-page-${page + 1}.csv`,
       csv,
       'text/csv;charset=utf-8'
     );
@@ -443,7 +443,7 @@ export default function FeedbackPage({ products, onInspectFeedback, onRefreshGlo
                     <button
                       type="button"
                       onClick={() =>
-                        downloadTextFile('echomind-sample-template.csv', SAMPLE_CSV_TEMPLATE, 'text/csv;charset=utf-8')
+                        downloadTextFile('insightrix-sample-template.csv', SAMPLE_CSV_TEMPLATE, 'text/csv;charset=utf-8')
                       }
                       className="saas-btn-secondary text-indigo-700"
                     >

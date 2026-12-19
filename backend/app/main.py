@@ -22,7 +22,7 @@ async def lifespan(_app: FastAPI):
 settings = get_settings()
 
 app = FastAPI(
-    title="EchoMind AI API",
+    title="Insightrix AI API",
     description=(
         "AI-powered Customer Feedback Intelligence Agent using Hindsight for "
         "long-term Retain/Recall/Reflect memory, Groq for LLM inference, and SQLite for persistence."
@@ -52,8 +52,8 @@ app.include_router(demo.router)
 @app.get("/")
 async def root():
     return {
-        "name": "EchoMind AI",
-        "tagline": "It doesn't just listen to customers. It remembers what they said, understands why they said it, and checks whether the business actually fixed the problem.",
+        "name": "Insightrix AI",
+        "tagline": "Turn Customer Voices Into Product Intelligence.",
         "docs": "/docs",
         "health": "/api/health",
     }

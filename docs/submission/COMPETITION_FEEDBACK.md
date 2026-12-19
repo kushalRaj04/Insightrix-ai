@@ -2,7 +2,7 @@
 
 ## What Worked Well
 - **Hindsight's 3-Verb Abstraction (`Retain`, `Recall`, `Reflect`):** Separating raw relational storage (SQLite) from biomimetic long-term memory (Hindsight) made the agent architecture remarkably clean. Passing `document_id` and ISO `timestamp` during `aretain` / `aretain_batch` gave us immediate source-ID traceability and temporal reasoning without hand-rolling custom graph or vector pipelines.
-- **`include_facts=True` on `Reflect`:** Having Hindsight return `based_on` evidentiary facts directly alongside synthesized reasoning made building citation-backed UI components (`Ask EchoMind AI` and `Impact Analysis`) straightforward and verifiable.
+- **`include_facts=True` on `Reflect`:** Having Hindsight return `based_on` evidentiary facts directly alongside synthesized reasoning made building citation-backed UI components (`Ask Insightrix AI` and `Impact Analysis`) straightforward and verifiable.
 - **Open-Source Self-Hosted Docker + Cloud Parity:** Developing against the same `hindsight-client` SDK interface for both local Docker (`ghcr.io/vectorize-io/hindsight:latest`) and Hindsight Cloud (`https://api.hindsight.vectorize.io`) kept our zero-budget workflow seamless.
 
 ## Friction Points & Suggestions for Organizers / Tooling

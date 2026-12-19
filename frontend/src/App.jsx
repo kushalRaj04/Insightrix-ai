@@ -53,7 +53,7 @@ const TAB_META = {
     subtitle: 'Evaluate feedback shifts before vs. after release with causation guardrails',
   },
   ask: {
-    title: 'Ask EchoMind AI',
+    title: 'Ask Insightrix AI',
     subtitle: 'Conversational intelligence combining SQLite precision & Hindsight memory',
   },
   memory: {
@@ -278,8 +278,8 @@ export default function App() {
   };
 
   const meta = TAB_META[activeTab] || {
-    title: 'EchoMind AI',
-    subtitle: 'Feedback-to-Impact Memory Loop',
+    title: 'Insightrix AI',
+    subtitle: 'Turn Customer Voices Into Product Intelligence.',
   };
 
   return (
@@ -350,7 +350,7 @@ export default function App() {
                 className="saas-btn-primary px-3 py-1.5"
               >
                 <MessageSquareText className="h-3.5 w-3.5" />
-                Ask EchoMind
+                Ask Insightrix
               </button>
             )}
           </div>

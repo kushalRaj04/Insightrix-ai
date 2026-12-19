@@ -1,6 +1,6 @@
-# EchoMind AI — Complete Developer Learning & Architecture Guide
+# Insightrix AI — Complete Developer Learning & Architecture Guide
 
-Welcome to the complete technical handbook for **EchoMind AI** (`https://github.com/kushalRaj04/echomind-ai`), verified directly against the live codebase, schemas, tests, and local runtime.
+Welcome to the complete technical handbook for **Insightrix AI** (`https://github.com/kushalRaj04/echomind-ai`), verified directly against the live codebase, schemas, tests, and local runtime.
 
 ---
 

@@ -1,12 +1,12 @@
-# EchoMind AI — Complete Project Overview
+# Insightrix AI — Complete Project Overview
 
-> **Tagline:** *"It doesn't just listen to customers. It remembers what they said, understands why they said it, and checks whether the business actually fixed the problem."*
+> **Tagline:** *"Turn Customer Voices Into Product Intelligence."*
 
 ---
 
-## 1. What EchoMind AI Is
+## 1. What Insightrix AI Is
 
-**EchoMind AI** is a full-stack, multi-company, multi-product **Customer Feedback Intelligence Agent**. Instead of treating every review, support ticket, survey, email, or social post as an isolated row in a spreadsheet, EchoMind AI connects **relational metrics in SQLite** with **persistent longitudinal agent memory in Hindsight** (`hindsight-client` + Hindsight server) and **LLM reasoning (Groq + local Ollama)** to close the loop from customer complaints to verified product outcomes.
+**Insightrix AI** is a full-stack, multi-company, multi-product **Customer Feedback Intelligence Agent**. Instead of treating every review, support ticket, survey, email, or social post as an isolated row in a spreadsheet, Insightrix AI connects **relational metrics in SQLite** with **persistent longitudinal agent memory in Hindsight** (`hindsight-client` + Hindsight server) and **LLM reasoning (Groq + local Ollama)** to close the loop from customer complaints to verified product outcomes.
 
 For demonstration, the repository includes a **synthetic benchmark dataset (`DEMO DATA`)** for a fictional B2B SaaS company called **CloudDesk Corp** spanning **175 feedback records** across **CloudDesk Analytics**, **CloudDesk Helpdesk**, **CloudDesk Billing**, **CloudDesk Mobile**, and **Unassigned** (`data/clouddesk_feedback_pre_update.csv` and `data/clouddesk_feedback_post_update.csv`).
 
@@ -23,9 +23,9 @@ Most SaaS companies collect customer feedback across disconnected channels (supp
 
 ---
 
-## 3. What Makes EchoMind AI Different
+## 3. What Makes Insightrix AI Different
 
-| Dimension | Ordinary Feedback Dashboard | Standard RAG Chatbot | **EchoMind AI** |
+| Dimension | Ordinary Feedback Dashboard | Standard RAG Chatbot | **Insightrix AI** |
 |---|---|---|---|
 | **Memory** | None (static SQL filters) | Stateless vector chunk lookup | **Hindsight Retain / Recall / Reflect** longitudinal memory bank with temporal, semantic, and entity-graph retrieval |
 | **Product Isolation** | Manual filter only | Often mixes all chunks together | Strict `product_<slug>` tag matching (`all_strict`) + metadata post-filtering |
@@ -39,7 +39,7 @@ Most SaaS companies collect customer feedback across disconnected channels (supp
 
 - **Product Managers:** Turn scattered reviews and support tickets into an evidence-cited improvement roadmap separating **Existing Feature Fixes** from **New Feature Proposals**, then promote top items into tracked product decisions.
 - **Engineering Leads:** Connect recurring symptoms across months in **Root Cause & Issue Explorer** (`Dashboard & Analytics` latency -> timeouts -> UI freezes) and inspect **Before-and-After Impact Analysis** after shipping a fix.
-- **Customer Success & Support Ops:** Monitor severe/critical feedback across products, filter by product/source/sentiment/memory status, and ask natural-language questions via **Ask EchoMind AI**.
+- **Customer Success & Support Ops:** Monitor severe/critical feedback across products, filter by product/source/sentiment/memory status, and ask natural-language questions via **Ask Insightrix AI**.
 - **Founders & Executives:** Compare company-wide health (`Company Dashboard`) with isolated product drill-downs (`Product Dashboards`) without fabricated revenue or customer metrics.
 
 ---
@@ -59,10 +59,10 @@ This matrix reflects what is **actually implemented in source code**, **partiall
 | **AI Product Improvement Roadmap & Decision Promotion** | **Implemented** | `backend/app/services/recommendation_service.py`, `RecommendationsPage.jsx` |
 | **Product Decision Tracker (incl. outcome/notes editing)** | **Implemented** | `backend/app/routers/decisions.py`, `DecisionsPage.jsx` |
 | **Before-and-After Impact Analysis + Correlation Guardrails** | **Implemented** | `backend/app/services/impact_service.py`, `ImpactAnalysisPage.jsx` |
-| **Ask EchoMind AI + Markdown/Table + ID citation links** | **Implemented** | `backend/app/routers/chat.py`, `AskEchoMindPage.jsx`, `MarkdownProse.jsx` |
+| **Ask Insightrix AI + Markdown/Table + ID citation links** | **Implemented** | `backend/app/routers/chat.py`, `AskEchoMindPage.jsx`, `MarkdownProse.jsx` |
 | **Hindsight Memory Explorer + Audit Trail + Pagination** | **Implemented** | `backend/app/routers/memory.py`, `MemoryExplorerPage.jsx` |
 | **Live Engine Health & Setup Reference Page** | **Implemented** | `backend/app/routers/health.py`, `SettingsPage.jsx` |
 | **Cloud Deployment Configs (`render.yaml`, `vercel.json`, `Dockerfile`)** | **Config Ready Only** | Deployment blueprints exist in repo; no live public URL has been deployed/verified yet (`₹0` local runtime verified) |
 | **User Authentication / Multi-Tenant Login / RBAC** | **Not Implemented** | Single-operator dashboard; no login/JWT/OAuth flow exists |
 | **Direct Webhook Connectors (Zendesk/Jira/Slack live sync)** | **Not Implemented** | Ingestion works via manual UI form, API JSON, and CSV upload (`upload-csv`) |
-| **Band AI Desktop Runtime Integration** | **Manual Compliance Only** | Documented in `docs/HACKATHON_COMPLIANCE.md`; no Band AI API code exists inside EchoMind |
+| **Band AI Desktop Runtime Integration** | **Manual Compliance Only** | Documented in `docs/HACKATHON_COMPLIANCE.md`; no Band AI API code exists inside Insightrix AI |

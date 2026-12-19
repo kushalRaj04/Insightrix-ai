@@ -1,6 +1,6 @@
 # Zero-Budget (₹0) & Free-Tier Compliance Report
 
-This document verifies that **EchoMind AI** can be developed, tested, demonstrated, and optionally deployed at **₹0 cost**, without entering credit card details or enabling paid billing.
+This document verifies that **Insightrix AI** can be developed, tested, demonstrated, and optionally deployed at **₹0 cost**, without entering credit card details or enabling paid billing.
 
 | Component / Service | License / Tier | Payment Method Required? | Free-Tier Limits & Conditions | Potential Charges | Local Demo Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -19,4 +19,4 @@ This document verifies that **EchoMind AI** can be developed, tested, demonstrat
 
 ## Confirmation
 
-**Confirmed:** No paid API, paid database, paid hosting, or credit card is required to run the full **EchoMind AI** application and CloudDesk demonstration locally at `http://127.0.0.1:5173` + `http://127.0.0.1:8000` + `http://127.0.0.1:8888`.
+**Confirmed:** No paid API, paid database, paid hosting, or credit card is required to run the full **Insightrix AI** application and CloudDesk demonstration locally at `http://127.0.0.1:5173` + `http://127.0.0.1:8000` + `http://127.0.0.1:8888`.

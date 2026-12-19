@@ -1,12 +1,12 @@
-# How Hindsight Retain, Recall, and Reflect Work in EchoMind AI
+# How Hindsight Retain, Recall, and Reflect Work in Insightrix AI
 
-EchoMind AI uses the official Python SDK (`hindsight-client==1.3.2`) in `backend/app/services/hindsight_service.py` to implement a real, persistent **Feedback-to-Impact Memory Loop**. SQLite never replaces or simulates Hindsight—SQLite stores relational records and audit logs, while Hindsight owns all long-term agent memory.
+Insightrix AI uses the official Python SDK (`hindsight-client==1.3.2`) in `backend/app/services/hindsight_service.py` to implement a real, persistent **Feedback-to-Impact Memory Loop**. SQLite never replaces or simulates Hindsight—SQLite stores relational records and audit logs, while Hindsight owns all long-term agent memory.
 
 ---
 
 ## 1. Memory Bank Setup (`acreate_bank`)
 
-When EchoMind first connects to Hindsight (either open-source Docker at `http://localhost:8888` or Hindsight Cloud at `https://api.hindsight.vectorize.io`), it initializes bank `clouddesk-feedback-intelligence` with:
+When Insightrix AI first connects to Hindsight (either open-source Docker at `http://localhost:8888` or Hindsight Cloud at `https://api.hindsight.vectorize.io`), it initializes bank `clouddesk-feedback-intelligence` with:
 - **`retain_mission`**: Steers fact extraction toward customer pain points, affected CloudDesk product areas, sentiment, timestamps, and product decisions while preserving source feedback IDs.
 - **`reflect_mission`**: Steers synthesis toward longitudinal pattern discovery across months, root cause hypotheses, exact feedback ID citations, and correlation-vs-causation rigor.
 - **Enabled Retrieval Arms**: `enable_observations=True`, `enable_text_search=True` (BM25), `enable_temporal_retrieval=True`, `enable_graph_retrieval=True`, `enable_reranking=True`.
@@ -25,18 +25,18 @@ Every meaningful customer feedback record and product decision is retained in Hi
 
 ## 3. Recall (`arecall`)
 
-EchoMind calls `client.arecall(..., budget=..., include_entities=True, trace=True)` in three places:
+Insightrix AI calls `client.arecall(..., budget=..., include_entities=True, trace=True)` in three places:
 1. **Before Analyzing New Feedback (`FeedbackService.process_feedback_item`)**: Retrieves prior related memories so Groq classifies each new complaint in light of historical context rather than in isolation.
-2. **During Conversational Q&A (`Ask EchoMind AI`)**: Retrieves relevant historical memories and extracts `source_feedback_id` citations.
+2. **During Conversational Q&A (`Ask Insightrix AI`)**: Retrieves relevant historical memories and extracts `source_feedback_id` citations.
 3. **During Before-and-After Impact Analysis (`ImpactService.analyze_decision_impact`)**: Recalls pre-decision complaints for the target product area and problem statement.
 
 ---
 
 ## 4. Reflect (`areflect`)
 
-EchoMind calls `client.areflect(..., include_facts=True, include_tool_calls=True)` whenever multi-record synthesis is needed:
+Insightrix AI calls `client.areflect(..., include_facts=True, include_tool_calls=True)` whenever multi-record synthesis is needed:
 1. **Root Cause & Issue Explorer (`POST /api/analytics/issues/reflect`)**: Synthesizes how seemingly separate complaints across months (e.g., Jan slow dashboard → Feb slow reports → Mar analytics freeze) point to a shared architectural bottleneck.
-2. **Ask EchoMind AI (`POST /api/chat/ask`)**: Reasons across accumulated feedback and tracked product decisions before Groq formats the final cited answer.
+2. **Ask Insightrix AI (`POST /api/chat/ask`)**: Reasons across accumulated feedback and tracked product decisions before Groq formats the final cited answer.
 3. **Before-and-After Impact Analysis (`POST /api/decisions/{id}/impact`)**: Compares pre-decision complaints against post-decision feedback in memory, returning both synthesized reasoning and `based_on` evidentiary facts.
 
 ---

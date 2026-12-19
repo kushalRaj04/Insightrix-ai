@@ -39,7 +39,7 @@ const NAV_GROUPS = [
   {
     heading: 'Hindsight & AI',
     items: [
-      { id: 'ask', label: 'Ask EchoMind AI', icon: MessageSquareText },
+      { id: 'ask', label: 'Ask Insightrix AI', icon: MessageSquareText },
       { id: 'memory', label: 'Memory Explorer', icon: Brain },
       { id: 'settings', label: 'Settings & Status', icon: Settings },
     ],
@@ -63,12 +63,12 @@ export default function Sidebar({ activeTab, onSelectTab, status, mobileOpen, se
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-display text-sm font-bold tracking-tight text-white">EchoMind AI</span>
+              <span className="font-display text-sm font-bold tracking-tight text-white">Insightrix AI</span>
               <span className="rounded-md bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-indigo-300 ring-1 ring-indigo-400/25">
                 Pro
               </span>
             </div>
-            <div className="text-[11px] font-medium text-slate-400">Customer Memory Agent</div>
+            <div className="text-[10.5px] font-medium text-slate-400">Turn Customer Voices Into Product Intelligence.</div>
           </div>
         </div>
         <button

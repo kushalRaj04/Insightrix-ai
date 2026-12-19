@@ -189,7 +189,7 @@ class HindsightService:
             client = self._build_client()
             await client.acreate_bank(
                 bank_id=self.bank_id,
-                name="EchoMind Multi-Product Customer Intelligence",
+                name="Insightrix AI Multi-Product Customer Intelligence",
                 retain_mission=(
                     "Extract atomic customer feedback facts, recurring complaints, feature requests, "
                     "customer requirements, affected company and product name, product area, severity, "

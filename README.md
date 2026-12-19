@@ -1,8 +1,10 @@
-# EchoMind AI — Customer-Driven Business & Product Intelligence Agent
+# Insightrix AI — Customer-Driven Business & Product Intelligence Agent
 
-> **"It doesn't just listen to customers. It remembers what they said, understands why they said it, and checks whether the business actually fixed the problem."**
+> **"Turn Customer Voices Into Product Intelligence."**
 
-EchoMind AI is a **multi-company, multi-product Customer Feedback Intelligence Platform** built at **₹0 cost**. It collects customer reviews, complaints, feature requests, requirements, suggestions, and support tickets across products, retains persistent longitudinal memory in **Hindsight**, computes exact metrics in **SQLite**, generates evidence-backed **Product Improvement Roadmaps**, tracks **Product Decisions**, runs **Before-and-After Impact Analysis**, and answers questions through **Ask EchoMind AI**.
+Insightrix AI is a **multi-company, multi-product Customer Feedback Intelligence Platform** built at **₹0 cost**. It collects customer reviews, complaints, feature requests, requirements, suggestions, and support tickets across products, retains persistent longitudinal memory in **Hindsight**, computes exact metrics in **SQLite**, generates evidence-backed **Product Improvement Roadmaps**, tracks **Product Decisions**, runs **Before-and-After Impact Analysis**, and answers questions through **Ask Insightrix AI**.
+
+- **GitHub Repository:** https://github.com/kushalRaj04/echomind-ai
 
 ---
 
@@ -14,7 +16,7 @@ EchoMind AI is a **multi-company, multi-product Customer Feedback Intelligence P
 4. **AI-Powered Product Improvement Intelligence:** Discovers improvement opportunities and distinct new feature proposals backed by SQL counts, supporting feedback IDs, customer quotes, Hindsight history, confidence/limitations, and one-click promotion to tracked Product Decisions.
 5. **Hindsight Memory Engine (Product-Isolated):** Genuine `Retain`, `Recall`, and `Reflect` integration (`hindsight-client==1.3.2`) with strict `product_<slug>` tag isolation and a dedicated **Memory Explorer**.
 6. **Before-and-After Impact Analysis:** Evaluates feedback before and after product improvements with SQL counts + Hindsight `Recall` & `Reflect` and explicit **Correlation ≠ Causation** guardrails.
-7. **Ask EchoMind AI:** Company-wide or product-scoped conversational intelligence separating **Factual Findings** (with feedback ID citations) from **AI Recommendations**.
+7. **Ask Insightrix AI:** Company-wide or product-scoped conversational intelligence separating **Factual Findings** (with feedback ID citations) from **AI Recommendations**.
 
 ---
 
@@ -91,7 +93,7 @@ All records in `data/clouddesk_feedback_pre_update.csv` (`130` Q1 records) and `
 3. **AI Recommendations** → Click **Generate AI Roadmap** to produce prioritized existing-feature fixes and new-feature proposals, then approve one into **Decision Tracker**.
 4. **Company Dashboard** → Click **2. Ship Fix & Load April (45)** to record `DEC-001` (`CloudDesk Analytics`) and ingest April post-update feedback.
 5. **Impact Analysis** → Run `DEC-001` Before-and-After Impact Analysis to view SQL deltas, Hindsight Reflect comparison, and correlation-vs-causation notes.
-6. **Ask EchoMind AI** → Ask *"What should we improve in our products next, based on everything our customers have told us?"* at company-wide or product level.
+6. **Ask Insightrix AI** → Ask *"What should we improve in our products next, based on everything our customers have told us?"* at company-wide or product level.
 
 ---
 

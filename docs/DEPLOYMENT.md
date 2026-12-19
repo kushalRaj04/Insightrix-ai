@@ -1,6 +1,6 @@
-# EchoMind AI — Free-Tier Deployment Guide (₹0)
+# Insightrix AI — Free-Tier Deployment Guide (₹0)
 
-This guide deploys **EchoMind AI** publicly without adding a credit card or paying for any service:
+This guide deploys **Insightrix AI** publicly without adding a credit card or paying for any service:
 - **Frontend:** Vercel Hobby (Free, ₹0, no credit card required)
 - **Backend:** Render Free Web Service (Free, ₹0, no credit card required; sleeps after 15m inactivity)
 - **Memory:** Hindsight Cloud (`https://api.hindsight.vectorize.io`) using hackathon promo code `MEMHACK1218` ($50 free credits) OR local open-source Hindsight Docker for local demos
@@ -16,9 +16,9 @@ This guide deploys **EchoMind AI** publicly without adding a credit card or payi
    ```powershell
    git init
    git add .
-   git commit -m "Initial commit: EchoMind AI"
+   git commit -m "Deploy Insightrix AI"
    git branch -M main
-   git remote add origin https://github.com/<YOUR_USERNAME>/echomind-ai.git
+   git remote add origin https://github.com/kushalRaj04/echomind-ai.git
    git push -u origin main
    ```
 

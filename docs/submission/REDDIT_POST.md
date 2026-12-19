@@ -1,10 +1,10 @@
 # Reddit Post Draft (r/LocalLLaMA, r/FastAPI, r/SideProject, or r/MachineLearning)
 
-**Title:** We built EchoMind AI: a Customer Feedback Intelligence Agent with persistent longitudinal memory (Hindsight + Groq + FastAPI + React)
+**Title:** We built Insightrix AI: a Customer Feedback Intelligence Agent with persistent longitudinal memory (Hindsight + Groq + FastAPI + React)
 
 Hey everyone!
 
-For a hackathon project, we built **EchoMind AI**—an open-source Customer Feedback Intelligence Agent designed to solve a problem we kept seeing in B2B SaaS tools: **stateless feedback analysis**.
+For a hackathon project, we built **Insightrix AI** (*Turn Customer Voices Into Product Intelligence.*)—an open-source Customer Feedback Intelligence Agent designed to solve a problem we kept seeing in B2B SaaS tools: **stateless feedback analysis**.
 
 Most feedback dashboards classify each ticket independently. They can't tell you that "dashboard feels sluggish" in January, "reports take 45s" in February, and "browser tab freezes on 90-day charts" in March are actually an escalating performance regression—nor can they verify whether your April 1st fix actually moved the needle.
 

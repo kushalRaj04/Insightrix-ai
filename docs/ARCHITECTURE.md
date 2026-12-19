@@ -1,8 +1,10 @@
-# EchoMind AI — System Architecture
+# Insightrix AI — System Architecture
+
+> **Turn Customer Voices Into Product Intelligence.**
 
 ## 1. Product Vision & Separation of Concerns
 
-EchoMind AI transforms multi-channel customer feedback across **multiple companies and products** into evidence-backed business and product intelligence.
+Insightrix AI transforms multi-channel customer feedback across **multiple companies and products** into evidence-backed business and product intelligence.
 
 | Layer | Technology | Responsibility |
 | :--- | :--- | :--- |
@@ -10,7 +12,7 @@ EchoMind AI transforms multi-channel customer feedback across **multiple compani
 | **Long-Term Agent Memory** | Hindsight (`hindsight-client==1.3.2`) | Persists extracted atomic facts, entities, and temporal graphs via `Retain`, retrieves product-isolated or company-wide memories via `Recall`, and synthesizes longitudinal patterns via `Reflect`. |
 | **AI Inference** | Groq (`openai/gpt-oss-120b` / `qwen/qwen3.8-27b`) + Local Ollama (`qwen2.5:3b`) | Performs structured JSON feedback classification, recommendation wording refinement, and evidence-grounded Q&A synthesis. Automatic fallback to local Ollama when Groq is unconfigured or rate-limited. |
 | **API Layer** | FastAPI + Pydantic | REST API with input validation, CORS, pagination/filtering, and Swagger OpenAPI docs at `/docs`. |
-| **Executive UI** | React + Vite + Tailwind + Recharts | Company-Wide Dashboard, Individual Product Dashboards, AI Product Improvement Roadmap, Feedback Explorer, Issue Explorer, Decision Tracker, Impact Analysis, Ask EchoMind AI, Memory Explorer, and System Status. |
+| **Executive UI** | React + Vite + Tailwind + Recharts | Company-Wide Dashboard, Individual Product Dashboards, AI Product Improvement Roadmap, Feedback Explorer, Issue Explorer, Decision Tracker, Impact Analysis, Ask Insightrix AI, Memory Explorer, and System Status. |
 
 ---
 
@@ -29,7 +31,7 @@ EchoMind AI transforms multi-channel customer feedback across **multiple compani
 
 ## 3. Product-Isolated Hindsight Memory Architecture
 
-EchoMind enforces strict product boundaries so product-specific queries never pull unrelated products' feedback:
+Insightrix AI enforces strict product boundaries so product-specific queries never pull unrelated products' feedback:
 1. **Retain Tagging:** Every feedback record and decision is retained with `tags=["feedback", "company_<slug>", "product_<slug>", ...]` and `metadata={"company_name": ..., "product_name": ..., "feedback_id": ...}`.
 2. **Strict Scoped Retrieval:** Product-level `arecall` and `areflect` pass `tags=["product_<slug>"]` with `tags_match="all_strict"`, plus post-retrieval metadata/tag verification in `hindsight_service.py`.
 3. **Company-Wide Queries:** Use company tags or unfiltered bank queries to surface cross-product themes while preserving product-specific source citations.

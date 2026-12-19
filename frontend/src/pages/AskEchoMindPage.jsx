@@ -108,7 +108,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
         <div>
           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
             <Brain className="h-5 w-5 text-indigo-600" />
-            Ask EchoMind AI
+            Ask Insightrix AI
           </h2>
           <p className="text-xs text-slate-500">
             Answers combine SQLite exact metrics with product-scoped Hindsight Recall &amp; Reflect
@@ -184,7 +184,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
               Ask about company-wide or product-specific customer feedback
             </p>
             <p className="mt-1 max-w-md text-xs text-slate-500">
-              Pick a quick prompt above or type your own question below. EchoMind separates Factual
+              Pick a quick prompt above or type your own question below. Insightrix AI separates Factual
               Findings from AI Recommendations and cites exact feedback IDs.
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
               >
                 {msg.role === 'assistant' && (
                   <div className="mb-2 flex items-center justify-between border-b border-slate-200/70 pb-1.5 text-[11px] text-slate-500">
-                    <span className="font-semibold text-indigo-700">EchoMind Grounded Answer</span>
+                    <span className="font-semibold text-indigo-700">Insightrix AI Grounded Answer</span>
                     <button
                       type="button"
                       onClick={() => handleCopyAnswer(msg)}
@@ -287,7 +287,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           <AIProgressPanel
             compact
             showSkeleton={false}
-            title="EchoMind AI is researching your question..."
+            title="Insightrix AI is researching your question..."
             subtitle={`Scope: ${
               productScope === 'all' ? 'Company-Wide' : productScope
             } • Depth: ${budget}`}
@@ -313,7 +313,7 @@ export default function AskEchoMindPage({ products, onInspectFeedback }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask EchoMind AI (e.g. What should we improve next in CloudDesk Billing?)"
+          placeholder="Ask Insightrix AI (e.g. What should we improve next in CloudDesk Billing?)"
           className="saas-input flex-1 px-4 py-3 text-sm shadow-sm"
         />
         <button

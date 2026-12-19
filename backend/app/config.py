@@ -14,7 +14,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "EchoMind AI"
+    app_name: str = "Insightrix AI"
     app_env: str = "development"
     sqlite_db_path: str = str(BACKEND_DIR / "echomind.db")
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

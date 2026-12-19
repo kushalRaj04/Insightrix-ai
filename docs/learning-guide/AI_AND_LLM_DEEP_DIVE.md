@@ -7,7 +7,7 @@ This guide explains how Large Language Models (LLMs), classification prompts, re
 ## 1. Core Concepts in Plain English
 
 - **LLM (Large Language Model):** A neural network trained on massive text corpora to predict and generate structured language, summarize patterns, and follow JSON instructions.
-- **Inference:** Sending a prompt (input tokens) to a trained model and getting generated text back (output tokens). EchoMind runs **inference only**—we do not fine-tune or train weights.
+- **Inference:** Sending a prompt (input tokens) to a trained model and getting generated text back (output tokens). Insightrix AI runs **inference only**—we do not fine-tune or train weights.
 - **Prompt Engineering:** Designing exact system instructions, output schemas, and grounding rules so the model outputs valid JSON and never invents fake statistics.
 - **AI Classification:** Converting messy unstructured customer sentences (*"Export hangs at 95% every Monday morning"*) into structured labels (`sentiment="negative"`, `feedback_type="Complaint"`, `product_area="Reporting & Exports"`, `severity="high"`, `topic="Export Hangs"`).
 
@@ -30,8 +30,8 @@ flowchart LR
 
 | Role | Provider & Model | Why Chosen |
 |---|---|---|
-| **EchoMind Classification, Roadmap Refinement & Chat Synthesis** | **Groq `openai/gpt-oss-120b`** (primary), **`qwen/qwen3.8-27b`** (fallback) | Large reasoning capacity produces cleaner JSON root causes and well-structured Markdown tables/answers when within Groq's free `8,000 TPM` limit |
-| **EchoMind Zero-Cost Offline Failover** | **Local Ollama (`qwen2.5:1.5b` / `qwen2.5:3b`)** | Guarantees the app keeps working at `₹0` even without internet or when Groq throws HTTP `429` |
+| **Insightrix AI Classification, Roadmap Refinement & Chat Synthesis** | **Groq `openai/gpt-oss-120b`** (primary), **`qwen/qwen3.8-27b`** (fallback) | Large reasoning capacity produces cleaner JSON root causes and well-structured Markdown tables/answers when within Groq's free `8,000 TPM` limit |
+| **Insightrix AI Zero-Cost Offline Failover** | **Local Ollama (`qwen2.5:1.5b` / `qwen2.5:3b`)** | Guarantees the app keeps working at `₹0` even without internet or when Groq throws HTTP `429` |
 | **Hindsight Internal Memory Extraction & Reflect** | **Local Ollama (`qwen2.5:1.5b`, CUDA GPU)** | Hindsight `Retain` & `Reflect` consume 4,000–12,000+ tokens across multiple calls—Groq's free `8,000 TPM` limit triggers `429`, whereas local Ollama gives unlimited tokens at `₹0` and `~12–21s` latency on RTX 3050 |
 
 *(Important implementation detail: Reasoning models like `openai/gpt-oss-120b` spend tokens on internal thinking before emitting JSON, so `analyze_feedback` uses `max_tokens=1600` to avoid empty truncated JSON in `json_mode=True`.)*

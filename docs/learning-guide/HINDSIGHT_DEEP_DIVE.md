@@ -1,6 +1,6 @@
 # Hindsight Deep Dive — Long-Term Agent Memory
 
-Hindsight (`hindsight-client` + `ghcr.io/vectorize-io/hindsight:latest` `v1.3.2`) is the core long-term memory engine of EchoMind AI (`backend/app/services/hindsight_service.py`).
+Hindsight (`hindsight-client` + `ghcr.io/vectorize-io/hindsight:latest` `v1.3.2`) is the core long-term memory engine of Insightrix AI (`backend/app/services/hindsight_service.py`).
 
 ---
 
@@ -11,13 +11,13 @@ An LLM has **no persistent memory** between requests—its context window resets
 - A SQL `LIKE '%slow%'` query misses *"Analytics freezes for 15 seconds"* and *"504 timeout on weekly SLA PDF"*.
 - Plain top-K vector RAG retrieves isolated text snippets, but doesn't track **entity links** (same customer/feature), **temporal progression** (Jan -> Feb -> Mar degradation), or **agentic reflection** over prior decisions.
 
-**Hindsight** gives EchoMind AI a persistent **Memory Bank** (`clouddesk-feedback-intelligence`) that converts feedback and decisions into structured **facts, observations, entities, timestamps, and graph links**.
+**Hindsight** gives Insightrix AI a persistent **Memory Bank** (`clouddesk-feedback-intelligence`) that converts feedback and decisions into structured **facts, observations, entities, timestamps, and graph links**.
 
 ---
 
 ## 2. Retain, Recall, and Reflect Explained
 
-| Operation | SDK Method in `hindsight_service.py` | What It Does | Real Example in EchoMind |
+| Operation | SDK Method in `hindsight_service.py` | What It Does | Real Example in Insightrix AI |
 |---|---|---|---|
 | **Retain** | `client.aretain(...)` / `client.aretain_batch(...)` | Stores feedback or product decisions with `document_id`, `timestamp`, `metadata`, `tags`, and extracts atomic facts/observations inside Hindsight `pg0` | Storing `CD-0120` or `DEC-001` with `product_clouddesk_analytics` tag |
 | **Recall** | `client.arecall(...)` | Runs Hindsight's multi-retriever **TEMPR** search (Semantic + BM25 + Entity Graph + Temporal filter + Cross-Encoder Reranker) | Fetching prior Analytics issues before classifying new feedback or generating AI Roadmap |
@@ -58,7 +58,7 @@ async def ensure_bank(self) -> None:
 
 ## 5. Strict Product Isolation (Zero Cross-Product Leakage)
 
-EchoMind enforces **3 layers of product isolation** so CloudDesk Billing complaints never pollute CloudDesk Analytics insights:
+Insightrix AI enforces **3 layers of product isolation** so CloudDesk Billing complaints never pollute CloudDesk Analytics insights:
 
 1. **Write-time tagging (`_slug_tag`):** `"CloudDesk Analytics"` becomes tag `product_clouddesk_analytics` alongside `metadata["product_name"] = "CloudDesk Analytics"`.
 2. **Read-time strict tag filter (`_scope_tags`):** Passing `product_name="CloudDesk Analytics"` builds `tags=['company_clouddesk_corp', 'product_clouddesk_analytics']` with `tags_match="all_strict"`, instructing Hindsight to match *all* listed tags strictly.

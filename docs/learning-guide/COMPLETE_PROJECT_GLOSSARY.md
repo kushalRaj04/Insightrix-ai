@@ -1,6 +1,6 @@
 # Complete Project Glossary
 
-An A–Z beginner-to-interview reference for every concept, technology, and codebase symbol in EchoMind AI.
+An A–Z beginner-to-interview reference for every concept, technology, and codebase symbol in Insightrix AI.
 
 - **`all_strict` (`tags_match`):** Hindsight query option requiring a memory to contain *every* tag in the filter list (e.g., both company and product tags), preventing cross-product leaks.
 - **`aretain` / `aretain_batch`:** Async Hindsight Python SDK methods used in `hindsight_service.py` to persist single or batched feedback/decision documents into a memory bank.
@@ -13,7 +13,7 @@ An A–Z beginner-to-interview reference for every concept, technology, and code
 - **Cross-Encoder Reranker:** A precision scoring model inside Hindsight that evaluates `(query, candidate_fact)` pairs together after initial semantic/BM25 retrieval.
 - **`DEC-001` / `DEC-002`:** Product Decision IDs in SQLite `decisions` (`DEC-001` = CloudDesk Analytics April 1 performance update; `DEC-002` = promoted Reporting & Exports decision).
 - **`ensure_bank()`:** Method in `HindsightService` that creates and configures `clouddesk-feedback-intelligence` once per `(base_url, bank_id)` via `_INITIALIZED_BANKS`.
-- **Groq (`AsyncGroq`):** Cloud LLM inference provider used as EchoMind's primary engine (`openai/gpt-oss-120b` -> `qwen/qwen3.8-27b`) within its `8,000 TPM` free tier.
+- **Groq (`AsyncGroq`):** Cloud LLM inference provider used as Insightrix AI's primary engine (`openai/gpt-oss-120b` -> `qwen/qwen3.8-27b`) within its `8,000 TPM` free tier.
 - **Hindsight (`v1.3.2`):** Open-source AI agent memory engine running in Docker (`echomind-hindsight`) backed by internal PostgreSQL `pg0` volume `hindsight_pg0`.
 - **`HindsightUnavailableError`:** Custom backend exception raised when Hindsight cannot be reached or fails, mapped to `HTTP 503` so memory is never faked.
 - **`host.docker.internal`:** Docker special DNS name allowing the Linux Hindsight container to call host Windows Ollama (`0.0.0.0:11434`).

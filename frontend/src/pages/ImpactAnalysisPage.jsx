@@ -148,7 +148,7 @@ export default function ImpactAnalysisPage({
       '## Hindsight Reflect Comparison',
       report.hindsight_reflection || '',
     ];
-    downloadTextFile(`echomind-impact-${report.decision_id}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
+    downloadTextFile(`insightrix-impact-${report.decision_id}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
   };
 
   return (

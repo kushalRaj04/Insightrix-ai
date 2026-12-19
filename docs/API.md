@@ -1,4 +1,4 @@
-# EchoMind AI — REST API Reference
+# Insightrix AI — REST API Reference
 
 Interactive Swagger UI is available at `/docs` and OpenAPI JSON at `/openapi.json`.
 
@@ -34,7 +34,7 @@ Interactive Swagger UI is available at `/docs` and OpenAPI JSON at `/openapi.jso
 - `GET /api/decisions/impact-reports` — Saved before-and-after impact reports.
 - `POST /api/decisions/{decision_id}/impact` — Product-isolated before/after SQL comparison + Hindsight Recall & Reflect + correlation-vs-causation assessment.
 
-## Ask EchoMind AI
+## Ask Insightrix AI
 - `POST /api/chat/ask` — Company-wide (`product_name=null`) or product-scoped (`product_name="..."`) Q&A backed by SQLite metrics + Hindsight Recall & Reflect + Groq/Ollama synthesis.
 - `GET /api/chat/history` / `DELETE /api/chat/history`
 

@@ -86,7 +86,7 @@ export default function DashboardPage({
 
   const handleExportBrief = () => {
     const lines = [
-      '# EchoMind AI — Executive Customer Intelligence Brief',
+      '# Insightrix AI — Executive Customer Intelligence Brief',
       `Generated: ${new Date().toISOString()}`,
       `Scope Filter: Product=${filters.product_name}, Sentiment=${filters.sentiment}, Source=${filters.channel}, Category=${filters.category}`,
       '',
@@ -120,7 +120,7 @@ export default function DashboardPage({
           )
         : ['- No recommendations generated yet']),
     ];
-    downloadTextFile(`echomind-executive-brief-${new Date().toISOString().slice(0, 10)}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
+    downloadTextFile(`insightrix-executive-brief-${new Date().toISOString().slice(0, 10)}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
   };
 
   return (

@@ -9,7 +9,7 @@ const DEFAULT_STAGES = [
 ];
 
 export default function AIProgressPanel({
-  title = 'EchoMind AI is analyzing...',
+  title = 'Insightrix AI is analyzing...',
   subtitle = 'Running Hindsight long-term memory + AI synthesis',
   stages = DEFAULT_STAGES,
   compact = false,

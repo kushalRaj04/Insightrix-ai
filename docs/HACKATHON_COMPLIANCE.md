@@ -1,15 +1,15 @@
-# Hackathon Compliance Documentation — EchoMind AI
+# Hackathon Compliance Documentation — Insightrix AI
 
 ## 1. Mandatory Technology: Hindsight Integration
 
-EchoMind AI uses **Hindsight** (`hindsight-client==1.3.2`) as its genuine, non-mocked long-term memory engine in `backend/app/services/hindsight_service.py`.
+Insightrix AI uses **Hindsight** (`hindsight-client==1.3.2`) as its genuine, non-mocked long-term memory engine in `backend/app/services/hindsight_service.py`.
 
 ### Actual Retain, Recall, and Reflect Workflow
 1. **Bank Setup (`acreate_bank`):** Initializes `clouddesk-feedback-intelligence` with a customer-feedback `retain_mission` and longitudinal `reflect_mission`, enabling observations, BM25 text search, temporal retrieval, graph retrieval, and reranking.
 2. **Retain (`aretain` / `aretain_batch`):** Every ingested feedback record (`CD-0001`, `FB-0001`, etc.) and every product decision (`DEC-001`) is retained into Hindsight with its exact `document_id`, ISO 8601 `timestamp`, structured `metadata`, and category/area `tags`.
-3. **Recall (`arecall`):** When new feedback arrives, when a user asks EchoMind a question, or when running Before-and-After Impact Analysis, EchoMind calls `client.arecall(...)` to retrieve relevant historical facts, entities, and source feedback IDs.
-4. **Reflect (`areflect`):** In the **Issue Explorer**, **Ask EchoMind AI**, **Impact Analysis**, and **Memory Explorer**, EchoMind calls `client.areflect(..., include_facts=True, include_tool_calls=True)` to reason across months of accumulated memories, connect symptoms to shared root causes, and synthesize evidence-cited conclusions.
-5. **No Fake Memory:** SQLite only stores structured relational records and audit logs (`memory_operations`). EchoMind never substitutes SQLite or local vector search for Hindsight; if Hindsight is disconnected, memory-dependent endpoints fail cleanly with HTTP `503`.
+3. **Recall (`arecall`):** When new feedback arrives, when a user asks Insightrix AI a question, or when running Before-and-After Impact Analysis, Insightrix AI calls `client.arecall(...)` to retrieve relevant historical facts, entities, and source feedback IDs.
+4. **Reflect (`areflect`):** In the **Issue Explorer**, **Ask Insightrix AI**, **Impact Analysis**, and **Memory Explorer**, Insightrix AI calls `client.areflect(..., include_facts=True, include_tool_calls=True)` to reason across months of accumulated memories, connect symptoms to shared root causes, and synthesize evidence-cited conclusions.
+5. **No Fake Memory:** SQLite only stores structured relational records and audit logs (`memory_operations`). Insightrix AI never substitutes SQLite or local vector search for Hindsight; if Hindsight is disconnected, memory-dependent endpoints fail cleanly with HTTP `503`.
 
 ### Hindsight Setup Options
 - **Option A — Official Open-Source Hindsight (₹0 Local Docker):**
@@ -37,7 +37,7 @@ EchoMind AI uses **Hindsight** (`hindsight-client==1.3.2`) as its genuine, non-m
 ## 2. Mandatory Requirement: Band AI Desktop
 
 - **Official Website:** [https://www.band.ai](https://www.band.ai)
-- **Verification Status:** **NOT downloaded, installed, or verified** in this automated workspace session. No fabricated integration between Band AI and EchoMind AI runtime code has been added.
+- **Verification Status:** **NOT downloaded, installed, or verified** in this automated workspace session. No fabricated integration between Band AI and Insightrix AI runtime code has been added.
 - **How Band AI Fits the Hackathon Workflow & Demo:**
   - Band Desktop (formerly *Jam*, available for Windows 64-bit, macOS, and Linux at `band.ai`) is a runtime multi-agent collaboration and supervision workspace for engineering teams managing AI coding agents (e.g., coordinating backend, frontend, and QA agents in Band rooms during development).
   - For hackathon compliance, the participant uses Band AI Desktop alongside their local coding/agent workflow and captures verification/screenshots as required by the organizers.

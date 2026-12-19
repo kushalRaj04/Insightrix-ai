@@ -50,7 +50,7 @@ This guide traces **every implemented feature (A–N)** directly through the cod
 - **Failure rule:** If Hindsight is down/unreachable, raises `HindsightUnavailableError` -> HTTP `503` (never fakes SQLite results as memory).
 
 ### F. Hindsight Reflect
-- **Where:** Triggered from **Product Dashboards** (`Run Hindsight Product Reflect`), **Issue Explorer** (`Hindsight Reflect`), **Impact Analysis**, **Ask EchoMind AI**, and **Memory Explorer** (`POST /api/memory/reflect`).
+- **Where:** Triggered from **Product Dashboards** (`Run Hindsight Product Reflect`), **Issue Explorer** (`Hindsight Reflect`), **Impact Analysis**, **Ask Insightrix AI**, and **Memory Explorer** (`POST /api/memory/reflect`).
 - **Backend:** `HindsightService.reflect_memories`:
   1. Pre-recalls `8` (`low`) or `12` (`mid`/`high`) tight product-scoped memories via `client.arecall` and injects them as focused `context`.
   2. Calls `client.areflect` (`max_tokens=1300/1800`, `tags_match='all_strict'`, `exclude_mental_models=True`).
@@ -82,7 +82,7 @@ This guide traces **every implemented feature (A–N)** directly through the cod
 - **Component & Endpoint:** `ProductDashboardPage.jsx` -> `GET /api/analytics/product/{product_name}`.
 - **Logic:** Strictly filters SQLite to a single `product_name`, computing KPIs, monthly stacked bars, donut, **Product Strengths**, **Product Weaknesses**, **Areas & Source Channels**, unresolved problems (negative items not resolved by a prior `Completed` decision), feature requests, customer requirements, product recommendations, and tracked decisions. Has an optional **Run Hindsight Product Reflect** button (`POST /api/memory/reflect`) that synthesizes historical needs strictly within that product's tag scope.
 
-### K. Ask EchoMind AI
+### K. Ask Insightrix AI
 1. **User:** Selects Company-Wide or specific Product + Reflect Depth (`low`/`mid`/`high`), clicks a suggested prompt or types a question.
 2. **Component & Endpoint:** `AskEchoMindPage.jsx` -> `POST /api/chat/ask` (`backend/app/routers/chat.py`).
 3. **Internal flow:**

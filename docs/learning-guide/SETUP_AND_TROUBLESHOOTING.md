@@ -74,7 +74,7 @@ cd frontend
 npm.cmd install
 npm.cmd run dev -- --host 127.0.0.1 --port 5173
 ```
-- EchoMind AI App: **http://127.0.0.1:5173/**
+- Insightrix AI App: **http://127.0.0.1:5173/**
 
 ---
 
@@ -83,7 +83,7 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5173
 1. Open **http://127.0.0.1:5173/**.
 2. In **Company Dashboard**, click **`1. Load Q1 Pre-Update (130)`** -> retains 130 Q1 multi-product synthetic records into SQLite + Hindsight.
 3. Click **AI Roadmap** -> **`Generate AI Roadmap`** -> promote a recommendation or visit **Decision Tracker** -> click **`2. Ship Fix & Load April (45)`** to log `DEC-001` & April feedback.
-4. Visit **Impact Analysis** -> run `DEC-001` Before/After evaluation, then ask questions in **Ask EchoMind AI**.
+4. Visit **Impact Analysis** -> run `DEC-001` Before/After evaluation, then ask questions in **Ask Insightrix AI**.
 5. **Run automated tests & build check:**
 ```powershell
 cd backend; .\.venv\Scripts\python.exe -m pytest -v
@@ -100,4 +100,4 @@ cd ..\frontend; npm.cmd run build
 | `bind: Only one usage of each socket address` (`WinError 10048` on `11434` or `8000`) | Service is already running on that port | Don't launch a second copy! Check `/api/health` or `11434/api/tags`, or kill existing process before restarting |
 | `npipe:////./pipe/dockerDesktopLinuxEngine: cannot find the file specified` | Docker Desktop is closed | Launch Docker Desktop, wait for `Engine running`, then `docker start echomind-hindsight` |
 | `LLM output exceeded token limits` / slow `300s` Reflect | Hindsight using large `3b` model or overflowing context into CPU | Pull `qwen2.5:1.5b`, set `NUM_CTX=16384` & `MAX_ITERATIONS=2`, verify `ollama ps` shows GPU (`CUDA0`) |
-| `HTTP 429 rate_limit_exceeded` from Groq | Exceeded Groq free tier `8,000 TPM` | EchoMind automatically falls back to `qwen/qwen3.8-27b` and local Ollama; lower CSV `AI Classification Budget` to `5` or `10` |
+| `HTTP 429 rate_limit_exceeded` from Groq | Exceeded Groq free tier `8,000 TPM` | Insightrix AI automatically falls back to `qwen/qwen3.8-27b` and local Ollama; lower CSV `AI Classification Budget` to `5` or `10` |

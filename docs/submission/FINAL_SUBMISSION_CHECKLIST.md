@@ -1,4 +1,4 @@
-# Final Hackathon Submission Checklist — EchoMind AI
+# Final Hackathon Submission Checklist — Insightrix AI
 
 > **Important:** Do NOT submit either Google Form or publish social posts without explicit user review and approval.
 
@@ -7,7 +7,7 @@
 | Requirement | Status | Details / Action Required |
 | :--- | :--- | :--- |
 | **Project Codebase (`echomind-ai`)** | **Completed locally** | Created at `C:\Users\chiko\.gemini\antigravity\scratch\echomind-ai` |
-| **GitHub Repository URL** | **Manual Action Needed** | Create free repo `echomind-ai` on GitHub and push (Git CLI not installed yet on this machine) |
+| **GitHub Repository URL** | **Pushed** | `https://github.com/kushalRaj04/echomind-ai` |
 | **Live Public Demo URL** | **Manual Action Needed** | Deploy backend to Render (free) + frontend to Vercel (free Hobby) per `docs/DEPLOYMENT.md` |
 | **Hindsight Integration Explanation** | **Completed** | Ready in `docs/submission/HINDSIGHT_EXPLANATION.md` & `docs/HACKATHON_COMPLIANCE.md` |
 | **Technical / Project Article + URL** | **Draft Ready — Publish Needed** | Draft at `docs/submission/ARTICLE.md` — publish on Medium/Dev.to/Hashnode and paste URL |

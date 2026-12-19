@@ -1,6 +1,6 @@
-# EchoMind AI — Team Handover Guide
+# Insightrix AI — Team Handover Guide
 
-> **Scope:** Complete technical guide for teammates to install, configure, run, verify, and demonstrate **EchoMind AI** locally at **₹0 cost**.
+> **Scope:** Complete technical guide for teammates to install, configure, run, verify, and demonstrate **Insightrix AI** (*Turn Customer Voices Into Product Intelligence.*) locally at **₹0 cost**.
 
 ---
 
@@ -101,7 +101,7 @@ npm run dev
    - Ingests 130 synthetic Jan–Mar 2026 CloudDesk records into SQLite and batch-retains them into Hindsight (`aretain_batch`).
 3. Open **Issue Explorer** and click **Hindsight Reflect** on `Dashboard & Analytics`.
    - Show judges how Hindsight connects Jan slow dashboard reports → Feb report timeouts → Mar browser freezes, citing exact feedback IDs.
-4. Open **Ask EchoMind AI** and click `"What problems have been repeatedly reported?"`.
+4. Open **Ask Insightrix AI** and click `"What problems have been repeatedly reported?"`.
    - Show grounded reasoning + clickable feedback IDs + recalled Hindsight memories.
 5. Go to **Feedback Hub**, submit one live manual feedback record (e.g., `"The overview chart still lags on 1-year range"`), and click the new row to show **Recalled Historical Hindsight Memories** linked during analysis.
 6. Return to **Dashboard** and click **2. Ship Fix & Load April (45)**.

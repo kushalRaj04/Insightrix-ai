@@ -1,6 +1,6 @@
 # Complete System Architecture
 
-EchoMind AI separates **deterministic numeric analytics** (handled strictly by SQLite) from **longitudinal semantic memory** (handled by Hindsight) and **qualitative natural-language classification/synthesis** (handled by Groq with automatic Ollama failover).
+Insightrix AI separates **deterministic numeric analytics** (handled strictly by SQLite) from **longitudinal semantic memory** (handled by Hindsight) and **qualitative natural-language classification/synthesis** (handled by Groq with automatic Ollama failover).
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
 - **What travels:**
   - *For Classification:* Feedback text + product/channel metadata + up to 6 recalled same-product Hindsight memories -> returns strict JSON (`sentiment`, `feedback_type`, `topic`, `category`, `product_area`, `main_point`, `possible_root_cause`, `severity`, `priority`, `customer_impact`, `requested_improvement`, `suggested_action`).
   - *For Roadmap Refinement:* Grouped SQL problem clusters -> returns refined `title`, `problem_description`, `what_to_improve`, `implementation_direction`, `expected_benefit`.
-  - *For Ask EchoMind:* Question + exact SQLite `metrics_context` + Hindsight `Reflect`/`Recall` outputs + active recommendations + cited SQLite records -> returns structured answer separating **Factual Findings** from **AI Recommendations**.
+  - *For Ask Insightrix AI:* Question + exact SQLite `metrics_context` + Hindsight `Reflect`/`Recall` outputs + active recommendations + cited SQLite records -> returns structured answer separating **Factual Findings** from **AI Recommendations**.
 - **Fallback path:** `openai/gpt-oss-120b` (Groq) -> `qwen/qwen3.8-27b` (Groq) -> local Ollama (`127.0.0.1:11434/v1`).
 
 ### 5. `HindsightService` (`hindsight_service.py`) <-> Hindsight Container (`127.0.0.1:8888`)

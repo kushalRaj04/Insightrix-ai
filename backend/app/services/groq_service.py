@@ -233,7 +233,7 @@ class LLMService:
             recalled_summary = "\n".join(lines)
 
         system_prompt = (
-            "You are EchoMind AI, a customer-driven product intelligence analyst. "
+            "You are Insightrix AI, a customer-driven product intelligence analyst. "
             "Classify the customer feedback below using the feedback text and any recalled Hindsight memories "
             "for the same product. Return ONLY a valid JSON object with these exact keys:\n"
             "{\n"
@@ -338,7 +338,7 @@ class LLMService:
             )
 
         system_prompt = (
-            "You are EchoMind AI, an evidence-strict Customer Feedback Intelligence Assistant. "
+            "You are Insightrix AI, an evidence-strict Customer Feedback Intelligence Assistant. "
             "Answer the user's question using ONLY the SQLite exact metrics, Hindsight Reflection, "
             "Hindsight Recalled Memories, Tracked Recommendations/Decisions, and Cited Feedback Records below.\n"
             "Strict Rules:\n"

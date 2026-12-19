@@ -4,7 +4,7 @@
 
 ## 1. SQLite Relational Schema (`backend/app/database.py`)
 
-EchoMind stores structured operational records in SQLite (`backend/echomind.db`) using **WAL journal mode** (`PRAGMA journal_mode=WAL;`) for concurrent reads/writes and enforced foreign keys (`PRAGMA foreign_keys=ON;`).
+Insightrix AI stores structured operational records in SQLite (`backend/echomind.db`) using **WAL journal mode** (`PRAGMA journal_mode=WAL;`) for concurrent reads/writes and enforced foreign keys (`PRAGMA foreign_keys=ON;`).
 
 ### Entity Relationship Overview
 
@@ -25,7 +25,7 @@ erDiagram
 5. **`decisions`** (`id TEXT PK` e.g. `DEC-001`, `company_name`, `product_name`, `recommendation_id`, `title`, `decision_date`, `related_feedback_ids_json`, `problem_addressed`, `product_area`, `action_taken`, `expected_outcome`, `actual_outcome`, `implementation_notes`, `unresolved_requirements_json`, `status`, `memory_status`, `hindsight_document_id`, `hindsight_error`, `created_at`, `updated_at`).
 6. **`impact_reports`** (`id INTEGER PK AUTOINCREMENT`, `decision_id FK -> decisions(id) ON DELETE CASCADE`, `before_metrics_json`, `after_metrics_json`, `recalled_memories_json`, `hindsight_reflection`, `verdict`, `confidence`, `correlation_vs_causation_note`, `cited_feedback_ids_json`, `created_at`).
 7. **`memory_operations`** (`id INTEGER PK AUTOINCREMENT`, `operation_type`, `bank_id`, `product_scope`, `query_or_summary`, `related_feedback_ids_json`, `request_payload_json`, `response_summary_json`, `success`, `latency_ms`, `error_message`, `created_at`) — Audit trail powering **Memory Explorer**.
-8. **`chat_messages`** (`id INTEGER PK AUTOINCREMENT`, `session_id`, `product_scope`, `role`, `content`, `cited_feedback_ids_json`, `recalled_memories_json`, `reflection_text`, `created_at`) — Persists **Ask EchoMind AI** conversation history per product scope.
+8. **`chat_messages`** (`id INTEGER PK AUTOINCREMENT`, `session_id`, `product_scope`, `role`, `content`, `cited_feedback_ids_json`, `recalled_memories_json`, `reflection_text`, `created_at`) — Persists **Ask Insightrix AI** conversation history per product scope.
 
 ### Indexes Created (`database.py:255-263`)
 - `idx_feedback_created_at`, `idx_feedback_sentiment`, `idx_feedback_product`, `idx_feedback_company`, `idx_feedback_type`, `idx_feedback_memory_status`, `idx_rec_product`, `idx_mem_ops_type`.

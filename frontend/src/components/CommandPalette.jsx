@@ -24,7 +24,7 @@ const PAGE_COMMANDS = [
   { id: 'issues', label: 'Root Cause & Issue Explorer', hint: 'Multi-month recurring complaint clusters', icon: SearchCheck },
   { id: 'decisions', label: 'Product Decision Tracker', hint: 'Log shipped decisions & edit outcomes', icon: ClipboardList },
   { id: 'impact', label: 'Before-and-After Impact Analysis', hint: 'Compare pre/post decision feedback shifts', icon: GitCompareArrows },
-  { id: 'ask', label: 'Ask EchoMind AI', hint: 'Conversational Q&A backed by SQLite + Hindsight', icon: MessageSquareText },
+  { id: 'ask', label: 'Ask Insightrix AI', hint: 'Conversational Q&A backed by SQLite + Hindsight', icon: MessageSquareText },
   { id: 'memory', label: 'Hindsight Memory Explorer', hint: 'Live Retain/Recall/Reflect telemetry & bank', icon: Brain },
   { id: 'settings', label: 'Settings & System Status', hint: 'Diagnostics, API docs & setup commands', icon: Settings },
 ];

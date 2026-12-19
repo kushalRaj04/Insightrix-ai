@@ -19,7 +19,7 @@ def _mask_secret(val: str) -> str:
 
 @router.get("/health")
 async def health_check():
-    return {"status": "ok", "service": "EchoMind AI Backend"}
+    return {"status": "ok", "service": "Insightrix AI Backend"}
 
 
 @router.get("/status")

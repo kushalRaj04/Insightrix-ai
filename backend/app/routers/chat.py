@@ -13,7 +13,7 @@ from ..schemas import ChatAskRequest
 from ..services.groq_service import LLMService, LLMServiceError
 from ..services.hindsight_service import HindsightService, HindsightUnavailableError
 
-router = APIRouter(prefix="/api/chat", tags=["Ask EchoMind AI"])
+router = APIRouter(prefix="/api/chat", tags=["Ask Insightrix AI"])
 
 
 @router.get("/history")

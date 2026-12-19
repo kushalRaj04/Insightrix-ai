@@ -27,7 +27,7 @@ Every latency figure and test result below was **actually measured** during live
 | **AI Roadmap (`POST /api/recommendations/generate`)** | `62.23s` | **`12.55s`** (~5.0x faster) |
 | **Issue Explorer Reflect (`CloudDesk Analytics`)** | `57.50s` | **`14.99s`** (~3.8x faster) |
 | **Before/After Impact (`DEC-001`)** | `65.18s` | **`18.83s`** (~3.5x faster) |
-| **Ask EchoMind AI (`low` budget)** | `99.95s` | **`21.05s`** (~4.7x faster) |
+| **Ask Insightrix AI (`low` budget)** | `99.95s` | **`21.05s`** (~4.7x faster) |
 | **CSV Upload & Batch Retain (10 rows, `qwen2.5:3b` run)** | Sequential per-row | **`33.17s`** (10 inserted, 10 retained) |
 | **Memory Bank Listing (`GET /api/memory/bank?limit=5`)** | — | **`0.10s`** |
 

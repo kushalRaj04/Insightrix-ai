@@ -132,7 +132,7 @@ export default function RecommendationsPage({
 
   const handleExportRoadmap = () => {
     const lines = [
-      '# EchoMind AI — Evidence-Backed Product Improvement Roadmap',
+      '# Insightrix AI — Evidence-Backed Product Improvement Roadmap',
       `Generated: ${new Date().toISOString()}`,
       `Filter: Product=${productFilter}, Type=${kindFilter}, Status=${statusFilter}`,
       '',
@@ -147,7 +147,7 @@ export default function RecommendationsPage({
         '',
       ]),
     ];
-    downloadTextFile('echomind-ai-roadmap.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+    downloadTextFile('insightrix-ai-roadmap.md', lines.join('\n'), 'text/markdown;charset=utf-8');
   };
 
   const renderCard = (rec) => {
